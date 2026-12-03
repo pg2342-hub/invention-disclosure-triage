@@ -25,6 +25,7 @@ from triage import agent  # noqa: E402
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 PASS_RECALL = 0.5
+GATE_SHARE = 0.6  # set before the test set was run: GO when at least 60% of cases pass
 N_DEV = 6
 
 
@@ -86,11 +87,14 @@ def main() -> None:
         cs = [c for c in cases if c["split"] == split and setup in c]
         g = sum(len(c["gold"]) for c in cs)
         h = sum(len(c[setup]["hits"]) for c in cs)
-        return {"cases": len(cs), "passed": sum(c[setup]["passed"] for c in cs), "gold_refs": g, "found": h,
-                "micro_recall": round(h / g, 3) if g else None}
+        passed = sum(c[setup]["passed"] for c in cs)
+        return {"cases": len(cs), "passed": passed, "gold_refs": g, "found": h,
+                "micro_recall": round(h / g, 3) if g else None,
+                "go": bool(cs) and passed >= GATE_SHARE * len(cs)}
 
     res = {
         "rule": f"A case passes when the top {agent.TOP_K} include at least {int(PASS_RECALL*100)}% of the examiner-cited references in the pool.",
+        "gate": f"GO when at least {int(GATE_SHARE*100)}% of cases pass.",
         "model": agent.MODEL,
         "summary": {s: {k: summary(s, k) for k in ("keyword", "agent")} for s in ("dev", "test")},
         "cases": cases,
