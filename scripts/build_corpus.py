@@ -24,16 +24,29 @@ SEEDS = ["US11083683B2", "US11497697B2", "US11001607B2", "US11103443B2",
          "US11571378B2", "US11110049B2", "US11052032B2"]
 GRANTED_US = re.compile(r"^US\d{7,8}B[12]$")
 CPC_OK = ("A61Q19", "A61K8")
-PRIORITY_RANGE = ("2014-01-01", "2021-12-31")
+PRIORITY_RANGE = ("2012-01-01", "2022-12-31")
+
+
+MAX_CITATIONS = 80  # skip patents whose applicants listed hundreds of references
+
+
+def eligible_examiner_refs(p: dict) -> list[str]:
+    """Examiner-cited references with a priority date before the patent's own."""
+    return [c["pub"] for c in p["citations"] if c["examiner"] and c["priority_date"] and c["priority_date"] < p["priority_date"]]
+
+
+def family_key(p: dict) -> tuple:
+    return (p["priority_date"], tuple(sorted(eligible_examiner_refs(p))))
 
 
 def is_target(p: dict) -> bool:
-    ex = [c for c in p["citations"] if c["examiner"]]
+    ex = eligible_examiner_refs(p)
     return (
         bool(GRANTED_US.match(p["pub"]))
         and any(c.startswith(CPC_OK) for c in p["cpcs"])
         and PRIORITY_RANGE[0] <= p["priority_date"] <= PRIORITY_RANGE[1]
         and len(ex) >= 3
+        and len(p["citations"]) <= MAX_CITATIONS
         and bool(p["abstract"])
     )
 
@@ -41,7 +54,7 @@ def is_target(p: dict) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--targets", type=int, default=24)
-    ap.add_argument("--max-fetch", type=int, default=150)
+    ap.add_argument("--max-fetch", type=int, default=450)
     args = ap.parse_args()
 
     queue, seen, targets, fetched = deque(SEEDS), set(SEEDS), [], 0
@@ -53,7 +66,7 @@ def main() -> None:
         except Exception as e:  # noqa: BLE001
             print("skip", pub, e, flush=True)
             continue
-        if is_target(p):
+        if is_target(p) and family_key(p) not in {family_key(t) for t in targets}:
             targets.append(p)
             print(f"target {pub} ({p['priority_date']}): {sum(c['examiner'] for c in p['citations'])} examiner refs", flush=True)
         for c in p["cited_by"] + p["citations"]:
@@ -89,7 +102,7 @@ def main() -> None:
     (DATA / "corpus_meta.json").write_text(json.dumps({
         "built": dt.date.today().isoformat(),
         "source": "Google Patents public /patent/ pages",
-        "seeds": SEEDS, "target_rule": {"granted_us": True, "cpc_prefix": CPC_OK, "priority_range": PRIORITY_RANGE, "min_examiner_refs": 3},
+        "seeds": SEEDS, "target_rule": {"granted_us": True, "cpc_prefix": CPC_OK, "priority_range": PRIORITY_RANGE, "min_earlier_examiner_refs": 3, "max_citations": MAX_CITATIONS, "one_per_family": True},
         "targets": len(targets), "pages_fetched_for_targets": fetched,
         "pool": len(pool), "pool_fetch_failed": failed,
     }, indent=1))
