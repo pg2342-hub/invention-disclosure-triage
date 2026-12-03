@@ -51,3 +51,7 @@ def test_truth_and_score():
     s = score(["X", "B", "Y"], gold)
     assert s["recall"] == 0.5 and s["passed"] and s["ranks"] == [2]
     assert not score(["X"], gold)["passed"]
+
+
+def test_fuse_prefers_docs_ranked_high_in_many_lists():
+    assert agent.fuse([["a", "b", "c"], ["b", "a"], ["b"]], k=2) == ["b", "a"]

@@ -1,0 +1,27 @@
+name: eval
+on:
+  workflow_dispatch:
+    inputs:
+      split: {description: "dev, test or all", default: "dev"}
+      fresh_disclosures: {description: "regenerate disclosures (yes/no)", default: "no"}
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - if: ${{ inputs.fresh_disclosures == 'yes' }}
+        run: rm -f data/disclosures.json
+      - run: python scripts/make_disclosures.py
+      - run: python scripts/run_eval.py --only ${{ inputs.split }}
+      - run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/
+          git commit -m "Run recall check (${{ inputs.split }})" && git pull --rebase && git push || echo "nothing to commit"

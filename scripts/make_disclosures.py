@@ -36,7 +36,9 @@ SYSTEM = """You are a formulation scientist writing an internal invention disclo
 Write from the source text you are given, in your own plain words, as you would before any patent search.
 Rules: no patent or publication numbers, no names of companies or other documents, no claim language
 ("comprising", "wherein"), and do not copy sentences from the source. Keep each field to 2 to 4 sentences.
-Describe only what the source supports; do not add results that are not in it."""
+Write in first person plural as the inventors ("we"). Never mention "the source", "the excerpt" or "the text".
+Describe only what the source supports. If it gives no results, say what was tested and leave out numbers;
+do not add results that are not in it."""
 
 
 def main() -> None:

@@ -1,7 +1,10 @@
 """Disclosure triage agent.
 
-Step 1: keyword search narrows the eligible prior-art pool to a shortlist.
-Step 2: Claude reads the disclosure and the shortlist, breaks the invention
+Step 1: Claude reads the disclosure and writes several keyword searches, one
+per angle of the invention (actives, form, process, effect).
+Step 2: each search runs over the eligible prior-art pool; the results are
+fused into one shortlist.
+Step 3: Claude reads the disclosure and the shortlist, breaks the invention
 into features, maps each reference to the features it discloses, and writes a
 novelty memo for attorney review. Nothing in the memo is final: every memo is
 marked for review by the IP manager or attorney before it is used.
@@ -17,7 +20,8 @@ from pydantic import BaseModel, Field
 from .search import BM25
 
 MODEL = os.environ.get("TRIAGE_MODEL", "claude-opus-5-5")
-SHORTLIST = 40
+SHORTLIST = 60
+PER_QUERY = 25
 TOP_K = 10
 
 
@@ -40,6 +44,16 @@ class Memo(BaseModel):
     recommendation: Literal["proceed_to_draft", "narrow_scope", "hold"]
     rationale: str
     questions_for_inventor: list[str]
+
+
+class SearchPlan(BaseModel):
+    queries: list[str] = Field(description="4 to 6 keyword searches, each 4 to 12 words, each on a different angle")
+
+
+PLAN_SYSTEM = """You plan a prior-art search for an invention disclosure from a skin care R&D team.
+Write 4 to 6 keyword searches over patent titles and abstracts, each on a different angle of the invention:
+the key actives or ingredients, the product form or delivery system, the process, the claimed effect, and
+the closest generic category. Use the words patent abstracts use (include synonyms and chemical names)."""
 
 
 SYSTEM = """You triage invention disclosures for an in-house IP team at a consumer skin care company.
@@ -78,27 +92,47 @@ def keyword_rank(index: BM25, disclosure: dict, allowed: set[str], k: int) -> li
     return [pid for pid, _ in index.rank(disclosure_text(disclosure), k=k, allowed=allowed)]
 
 
-def triage(client: anthropic.Anthropic, index: BM25, pool: dict, disclosure: dict, allowed: set[str]) -> tuple[Memo, list[str]]:
-    shortlist = keyword_rank(index, disclosure, allowed, SHORTLIST)
+def _parse(client: anthropic.Anthropic, system: str, content: str, schema, effort: str):
+    resp = client.beta.messages.parse(
+        model=MODEL,
+        max_tokens=16000,
+        system=system,
+        thinking={"type": "adaptive"},
+        output_config={"effort": effort},
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        messages=[{"role": "user", "content": content}],
+        output_format=schema,
+    )
+    if resp.stop_reason == "refusal" or resp.parsed_output is None:
+        raise RuntimeError(f"no output (stop_reason={resp.stop_reason})")
+    return resp.parsed_output
+
+
+def fuse(rankings: list[list[str]], k: int, c: int = 60) -> list[str]:
+    """Reciprocal rank fusion of several ranked lists."""
+    score: dict[str, float] = {}
+    for ranking in rankings:
+        for i, pid in enumerate(ranking):
+            score[pid] = score.get(pid, 0.0) + 1.0 / (c + i + 1)
+    return [pid for pid, _ in sorted(score.items(), key=lambda x: (-x[1], x[0]))][:k]
+
+
+def plan_and_search(client: anthropic.Anthropic, index: BM25, disclosure: dict, allowed: set[str]) -> tuple[list[str], list[str]]:
+    plan = _parse(client, PLAN_SYSTEM, f"<disclosure>\n{disclosure_text(disclosure)}\n</disclosure>", SearchPlan, "low")
+    rankings = [[pid for pid, _ in index.rank(q, k=PER_QUERY, allowed=allowed)] for q in plan.queries]
+    rankings.append(keyword_rank(index, disclosure, allowed, PER_QUERY))
+    return plan.queries, fuse(rankings, SHORTLIST)
+
+
+def triage(client: anthropic.Anthropic, index: BM25, pool: dict, disclosure: dict, allowed: set[str]) -> tuple[Memo, list[str], list[str]]:
+    queries, shortlist = plan_and_search(client, index, disclosure, allowed)
     cands = "\n\n".join(
         f"[{pid}] priority {pool[pid]['priority_date']}\nTitle: {pool[pid]['title']}\nAbstract: {pool[pid]['abstract'][:1200]}"
         for pid in shortlist
     )
     msg = f"<disclosure>\n{disclosure_text(disclosure)}\n</disclosure>\n\n<shortlist>\n{cands}\n</shortlist>"
-    resp = client.beta.messages.parse(
-        model=MODEL,
-        max_tokens=16000,
-        system=SYSTEM,
-        thinking={"type": "adaptive"},
-        output_config={"effort": "medium"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        messages=[{"role": "user", "content": msg}],
-        output_format=Memo,
-    )
-    if resp.stop_reason == "refusal" or resp.parsed_output is None:
-        raise RuntimeError(f"no memo (stop_reason={resp.stop_reason})")
-    memo = resp.parsed_output
+    memo = _parse(client, SYSTEM, msg, Memo, "medium")
     valid = set(shortlist)
     memo.references = [r for r in memo.references if r.pub in valid][:TOP_K]
-    return memo, shortlist
+    return memo, shortlist, queries

@@ -3,8 +3,9 @@
 For each target, the ground truth is the set of examiner-cited references that
 are in the pool and have an earlier priority date. A setup "finds" a reference
 when it appears in that setup's top 10. A case passes at recall of at least
-half. Two setups run on the same cases: keyword search alone (top 10 by BM25)
-and the triage agent (keyword shortlist of 40, then Claude picks the top 10).
+half. Two setups run on the same cases: keyword search alone (top 10 by BM25 on
+the disclosure text) and the triage agent (Claude plans several searches,
+the fused shortlist of 60 goes back to Claude, which picks the top 10).
 
 Cases are split once by publication number: the first 6 in sorted order are a
 dev set used while writing the prompt; the rest are the test set, reported
@@ -72,10 +73,10 @@ def main() -> None:
         }
         run_agent = client is not None and (args.only == "all" or args.only == split)
         if run_agent:
-            memo, shortlist = agent.triage(client, index, pool, d, allowed)
+            memo, shortlist, queries = agent.triage(client, index, pool, d, allowed)
             top = [r.pub for r in memo.references]
-            case["agent"] = {"top10": top, **score(top, gold), "memo": memo.model_dump(),
-                             "shortlist_has": [g for g in gold if g in shortlist]}
+            case["agent"] = {"top10": top, **score(top, gold), "memo": memo.model_dump(), "queries": queries,
+                             "shortlist_size": len(shortlist), "shortlist_has": [g for g in gold if g in shortlist]}
             print(f"{split} {t['pub']}: keyword {case['keyword']['recall']:.2f}  agent {case['agent']['recall']:.2f}", flush=True)
         elif t["pub"] in prev_cases and "agent" in prev_cases[t["pub"]]:
             case["agent"] = prev_cases[t["pub"]]["agent"]
