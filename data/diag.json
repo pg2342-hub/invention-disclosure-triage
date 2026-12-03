@@ -1,0 +1,32 @@
+{
+ "g_patent": {
+  "url": "https://s3.amazonaws.com/data.patentsview.org/download/g_patent.tsv.zip",
+  "status": 403,
+  "bytes": null,
+  "modified": null
+ },
+ "g_patent_abstract": {
+  "url": "https://s3.amazonaws.com/data.patentsview.org/download/g_patent_abstract.tsv.zip",
+  "status": 403,
+  "bytes": null,
+  "modified": null
+ },
+ "g_application": {
+  "url": "https://s3.amazonaws.com/data.patentsview.org/download/g_application.tsv.zip",
+  "status": 403,
+  "bytes": null,
+  "modified": null
+ },
+ "g_cpc_current": {
+  "url": "https://s3.amazonaws.com/data.patentsview.org/download/g_cpc_current.tsv.zip",
+  "status": 403,
+  "bytes": null,
+  "modified": null
+ },
+ "g_us_patent_citation": {
+  "url": "https://s3.amazonaws.com/data.patentsview.org/download/g_us_patent_citation.tsv.zip",
+  "status": 403,
+  "bytes": null,
+  "modified": null
+ }
+}
