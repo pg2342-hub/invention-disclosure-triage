@@ -6,16 +6,20 @@ jobs:
   corpus:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python scripts/build_corpus.py
-      - run: python scripts/make_disclosures.py
-        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+      - run: rm -f data/disclosures.json data/results.json && python scripts/make_disclosures.py
+      - run: python scripts/run_eval.py --only dev
+      - uses: actions/upload-artifact@v4
+        with: {name: data, path: data/}
       - run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
           git add data/
-          git commit -m "Build corpus and disclosures" && git push || echo "nothing to commit"
+          git commit -m "Build corpus, disclosures, and dev-set recall check"
+          git pull --rebase && git push
