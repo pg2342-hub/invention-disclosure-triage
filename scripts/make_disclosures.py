@@ -23,6 +23,15 @@ DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 NUM = re.compile(r"\b(?:US|WO|EP|JP|KR|CN|DE|FR|GB)\s?[\d/,\-]{5,}[A-Z]?\d?\b|\b\d{1,2},\d{3},\d{3}\b|\b(?:19|20)\d{2}/\d{4,7}\b")
 
 
+SUMMARY = re.compile(r"\b(SUMMARY|BRIEF SUMMARY|DETAILED DESCRIPTION|DESCRIPTION OF THE INVENTION)\b")
+
+
+def without_background(desc: str) -> str:
+    """Start the description at its summary or detailed description, skipping the background section."""
+    m = SUMMARY.search(desc)
+    return desc[m.start():] if m and m.start() > 0 else desc
+
+
 class Disclosure(BaseModel):
     title: str
     problem: str
@@ -36,6 +45,9 @@ SYSTEM = """You are a formulation scientist writing an internal invention disclo
 Write from the source text you are given, in your own plain words, as you would before any patent search.
 Rules: no patent or publication numbers, no names of companies or other documents, no claim language
 ("comprising", "wherein"), and do not copy sentences from the source. Keep each field to 2 to 4 sentences.
+Do not describe earlier work, existing products, prior approaches, other documents, or anything the
+invention excludes or carves out; describe only what we made and why. In "what might be new", say what
+we believe is distinctive about our own invention without contrasting it with any earlier work.
 Write in first person plural as the inventors ("we"). Never mention "the source", "the excerpt" or "the text".
 Describe only what the source supports. If it gives no results, say what was tested and leave out numbers;
 do not add results that are not in it."""
@@ -49,7 +61,7 @@ def main() -> None:
     for t in targets:
         if t["pub"] in done:
             continue
-        src = NUM.sub("[ref]", f"Title: {t['title']}\nAbstract: {t['abstract']}\nDescription excerpt: {t['description_excerpt'][:5000]}")
+        src = NUM.sub("[ref]", f"Title: {t['title']}\nAbstract: {t['abstract']}\nDescription excerpt: {without_background(t['description_excerpt'])[:5000]}")
         resp = client.beta.messages.parse(
             model=MODEL,
             max_tokens=8000,
