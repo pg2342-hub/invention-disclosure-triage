@@ -140,6 +140,7 @@ def main() -> None:
     dev = [c for c in res["cases"] if c["split"] == "dev" and "agent" in c]
     S = res["summary"]["test"]
     n = len(test)
+    SL = sum(len(c["agent"]["shortlist_has"]) for c in test)
 
     def row(setup: str, name: str, desc: str) -> str:
         s = S[setup]
@@ -181,6 +182,7 @@ def main() -> None:
 <h2 id="curve">How fast it finds them</h2>
 <p class="point">Share of examiner-cited references found within the top k results, across all {n} held-out cases.</p>
 <div class="curve">{curve_svg(test)}</div>
+<p class="note">Where the misses are: the planned searches put {SL} of the {S['agent']['gold_refs']} examiner-cited references into the 60-document shortlist, and the ranking step kept {S['agent']['found']} of those in the top 10. {S['agent']['gold_refs'] - SL} were never shortlisted (a search problem) and {SL - S['agent']['found']} were shortlisted but ranked out (a ranking problem), so a deployment would tune both, starting with search.</p>
 <h2 id="cases">Every held-out case</h2>
 <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Disclosure</th><th>In reach</th><th>Examiner refs</th><th>Keyword</th><th>Agent</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h2 id="limits">What this does not show</h2>
