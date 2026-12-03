@@ -8,7 +8,14 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPO = "invention-disclosure-triage"
-E = html.escape
+def E(text) -> str:
+    """Escape for HTML, and replace en and em dashes from generated text (house style bans them)."""
+    t = str(text)
+    t = re.sub(r"(?<=\d)\u2013(?=\d)", " to ", t)
+    t = re.sub(r"(?<=F\d)\u2013(?=F\d)", " to ", t)
+    t = re.sub(r"\s*\u2014\s*", ", ", t)
+    t = re.sub(r"\s*\u2013\s*", ", ", t)
+    return html.escape(t)
 
 REC = {"proceed_to_draft": "Proceed to draft", "narrow_scope": "Narrow the scope", "hold": "Hold"}
 
