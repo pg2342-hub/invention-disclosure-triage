@@ -1,0 +1,2011 @@
+{
+ "rule": "A case passes when the top 10 include at least 50% of the examiner-cited references in the pool.",
+ "model": "claude-opus-5-5",
+ "summary": {
+  "dev": {
+   "keyword": {
+    "cases": 6,
+    "passed": 0,
+    "gold_refs": 29,
+    "found": 5,
+    "micro_recall": 0.172
+   },
+   "agent": {
+    "cases": 6,
+    "passed": 3,
+    "gold_refs": 29,
+    "found": 15,
+    "micro_recall": 0.517
+   }
+  },
+  "test": {
+   "keyword": {
+    "cases": 18,
+    "passed": 1,
+    "gold_refs": 101,
+    "found": 13,
+    "micro_recall": 0.129
+   },
+   "agent": {
+    "cases": 0,
+    "passed": 0,
+    "gold_refs": 0,
+    "found": 0,
+    "micro_recall": null
+   }
+  }
+ },
+ "cases": [
+  {
+   "pub": "US10010493B2",
+   "split": "dev",
+   "title": "Ester compound, and cosmetic component and cosmetic product each containing same",
+   "priority_date": "2014-01-20",
+   "disclosure": {
+    "title": "Tricyclodecane-based ester oils for skin, cleansing and hair care cosmetics",
+    "problem": "Existing cosmetic ester oils do not cover all formulation needs; for example, some cause sweating (oil bleeding) in solid products. Low-viscosity oils feel light but give little moisturized feel, while high-viscosity oils moisturize but feel tacky. Light cleansing oils remove makeup well but leave skin dry and tight, and hair oils need to be non-tacky while still giving smoothness and manageability.",
+    "what_we_made": "We made a family of ester compounds built on a tricyclo[5.2.1.0 2,6]decane ring system, intended as oil components for cosmetic raw materials. We also made cosmetic materials and finished cosmetic products that contain these esters.",
+    "how_it_works": "One or more positions on the tricyclodecane skeleton carry an ester side group in which a C6-C22 linear or branched alkyl chain is joined through an ester linkage pointing either way. The linkage attaches either directly to the ring or through a single methylene spacer, and when several side groups are present each can be chosen independently. In one subgroup the alkyl chain can be as short as C4. We expect that combining the rigid, bulky ring core with fatty chains gives a balance between a light feel and a moisturized feel.",
+    "results_or_examples": "We identified skin and body care, makeup cleansing formulations and hair care products such as hair oils as target uses. In these products we looked for light, non-tacky application with a moisturized feel, good makeup removal without tight skin after washing, and smooth finger combing and manageability of hair. No specific numerical test results are reported here.",
+    "what_might_be_new": "Tricyclodecane esters have been known as fragrances and as parts of thermosetting adhesives, but not as cosmetic oil agents. Using this ring-based ester family as an emollient oil, with a defined range of fatty chain lengths and linkage options, may be new. It could offer a new texture profile between existing light and heavy cosmetic oils."
+   },
+   "gold": [
+    "DE934889C",
+    "JPS6468745A",
+    "US6387398B1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 462,
+   "keyword": {
+    "top10": [
+     "WO2013093473A1",
+     "US20070104728A1",
+     "US20100143398A1",
+     "US4289660A",
+     "US6372717B1",
+     "WO1998007744A1",
+     "JPS56128735A",
+     "US20130187095A1",
+     "GB2019841A",
+     "JP2005206573A"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   },
+   "agent": {
+    "top10": [
+     "GB2019841A",
+     "US4289660A",
+     "JPS5527188A",
+     "JPS56128735A",
+     "US4411828A",
+     "DE934889C",
+     "US20130187095A1",
+     "JP2005206573A",
+     "WO2013093473A1"
+    ],
+    "hits": [
+     "DE934889C"
+    ],
+    "recall": 0.3333333333333333,
+    "passed": false,
+    "ranks": [
+     6
+    ],
+    "memo": {
+     "summary": "The disclosure covers tricyclo[5.2.1.0 2,6]decane esters carrying one or more C6-C22 (in one subgroup C4+) linear or branched alkyl ester side groups, joined in either ester direction, directly or via one CH2 spacer, for use as cosmetic oil agents (emollients) in skin/body care, makeup cleansing and hair oils. The closest shortlisted art is tricyclodecane carboxylic esters and hydroxymethyl-tricyclodecane derivatives used as fragrances, all with short (C1-C5) alkyl/acyl groups. Some of these abstracts mention use in cosmetic preparations as odorants. A 1952 German process for tricyclodecane esters/polyesters has no abstract and needs full-text review. None of the shortlisted abstracts appears to disclose fatty (C6-C22) chain tricyclodecane esters or their use as emollient oils.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "Ester compound built on a tricyclo[5.2.1.0 2,6]decane skeleton bearing at least one ester side group."
+      },
+      {
+       "id": "F2",
+       "text": "The ester side group carries a C6-C22 linear or branched alkyl chain (C4 minimum in one subgroup)."
+      },
+      {
+       "id": "F3",
+       "text": "The ester linkage may point either way (ring-COO-R or ring-OCO-R) and attaches directly to the ring or through a single methylene spacer. Multiple side groups are chosen independently."
+      },
+      {
+       "id": "F4",
+       "text": "Use of the ester as an oil agent / emollient cosmetic raw material, and cosmetics containing it."
+      },
+      {
+       "id": "F5",
+       "text": "Specific product forms: skin/body care, makeup cleansing oils, and hair oils."
+      },
+      {
+       "id": "F6",
+       "text": "Sensory effect: light, non-tacky feel combined with moisturized feel. Also no tightness after cleansing, hair smoothness and manageability, and reduced oil bleeding in solid products."
+      }
+     ],
+     "references": [
+      {
+       "pub": "GB2019841A",
+       "features_disclosed": [
+        "F1",
+        "F3"
+       ],
+       "why": "Appears to disclose 8-exo-hydroxymethyl tricyclodecane derivatives where R can be a C1-C5 acyl group, i.e. esters linked via a methylene spacer, useful in perfume and 'other cosmetic preparations'. The chain is short (max C5) and the use is as an odorant, not an oil agent."
+      },
+      {
+       "pub": "US4289660A",
+       "features_disclosed": [
+        "F1",
+        "F3"
+       ],
+       "why": "Appears to disclose perfume compositions with tricyclodecane carboxylic acid esters where R is a C1-C5 aliphatic hydrocarbon, i.e. ring-COO-R esters with short chains used as odorants."
+      },
+      {
+       "pub": "JPS5527188A",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "The title indicates perfumes made of tricyclo[5.2.1.0 2,6]decane-3(4)-carboxylic acid esters. No abstract is available, so chain length and other uses cannot be assessed."
+      },
+      {
+       "pub": "JPS56128735A",
+       "features_disclosed": [
+        "F1",
+        "F3"
+       ],
+       "why": "Appears to disclose C2-C3 alkyl esters of tricyclodecane-2-carboxylic acid (directly ring-attached carboxylate) as perfumes and flavors."
+      },
+      {
+       "pub": "US4411828A",
+       "features_disclosed": [
+        "F1",
+        "F3"
+       ],
+       "why": "Appears to disclose C2-C3 alkyl tricyclic carboxylates with woody fragrance for perfume compositions."
+      },
+      {
+       "pub": "DE934889C",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "The title indicates a process for esters and/or polyesters of the tricyclodecane series. No abstract is available, so it may cover fatty-chain esters and needs full-text review."
+      },
+      {
+       "pub": "US20130187095A1",
+       "features_disclosed": [],
+       "why": "Thermosetting adhesive monomers; the disclosure says tricyclodecane esters are known in such adhesives. The abstract itself does not mention tricyclodecane or cosmetic use."
+      },
+      {
+       "pub": "JP2005206573A",
+       "features_disclosed": [
+        "F4",
+        "F6"
+       ],
+       "why": "Appears to disclose a diester oil agent (branched C6-C9 diol with neopentanoic acid) for cosmetics with good feel and low-temperature liquidity. It is relevant to cosmetic ester oil use but has no tricyclodecane core."
+      },
+      {
+       "pub": "WO2013093473A1",
+       "features_disclosed": [
+        "F5"
+       ],
+       "why": "Appears to disclose ester compounds with C4-36 hydrocarbyl groups in cleansing compositions to improve rinsability. It is not tricyclodecane-based."
+      }
+     ],
+     "likely_new": [
+      "F2",
+      "F4",
+      "F5",
+      "F6"
+     ],
+     "recommendation": "proceed_to_draft",
+     "rationale": "The tricyclodecane ester core (F1) and the linkage options (F3) appear known from fragrance art, but only with short C1-C5 chains and for odorant use. No shortlisted abstract appears to disclose tricyclodecane esters with C6-C22 fatty chains, or their use as emollient oil agents in skin, cleansing or hair products. The combination therefore looks new on this record. Three risks remain. First, DE934889C and JPS5527188A have no abstracts and should be read in full, since the 1952 process could cover fatty esters. Second, the C4 subgroup and GB2019841A's C5 acyl 'cosmetic preparations' mention come close at the low end of the chain range, so the C4/C5 region may need to be carved out. Third, there are no data supporting the sensory effects, which weakens inventive-step arguments over generic ester oils such as JP2005206573A.",
+     "questions_for_inventor": [
+      "Which specific compounds have actually been synthesized (substitution positions, number of side groups, chain lengths, ester direction, spacer)? Please provide characterization data.",
+      "Do you have comparative sensory or physical data (viscosity, tackiness, moisturized feel, oil bleeding in sticks, makeup removal, skin tightness, hair combing) against standard ester oils such as isopropyl myristate, triethylhexanoin or neopentyl glycol diesters?",
+      "Is the C4-C5 subgroup essential? Fragrance art discloses C1-C5 esters and acyl derivatives, so would you accept a lower limit of C6 or higher?",
+      "Are you aware of tricyclodecane dimethanol fatty acid diesters or fatty esters from lubricant, plasticizer or polymer literature, e.g. the 1952 DE934889C process?",
+      "What concentration ranges and formulation types (oil cleansers, sticks, hair oils, emulsions) were tested? Are there preferred levels?",
+      "Have the compounds been disclosed publicly, sampled to customers, or presented before the intended filing date?",
+      "Do the esters show any properties beyond feel, such as pigment dispersion, solubilizing UV filters, odor profile or stability, that could support dependent claims?"
+     ]
+    },
+    "queries": [
+     "tricyclodecane ester cosmetic oil agent emollient",
+     "tricyclo[5.2.1.0 2,6]decane dimethanol fatty acid ester cosmetic",
+     "tricyclodecanemethanol carboxylic acid ester skin care hair oil",
+     "cleansing oil makeup removal ester oil no tight feeling after washing",
+     "non-tacky moisturizing ester oil light feel cosmetic composition alicyclic",
+     "dicyclopentadiene derived alicyclic ester oil cosmetic sweating solid product"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "DE934889C"
+    ]
+   }
+  },
+  {
+   "pub": "US10299994B2",
+   "split": "dev",
+   "title": "Cosmetic compositions and uses thereof",
+   "priority_date": "2013-03-15",
+   "disclosure": {
+    "title": "Topical anti-cellulite blend built around caffeine, escin and brown seaweed extract",
+    "problem": "Most women develop subcutaneous fat deposits that push up into the skin and give it a dimpled, bumpy or orange-peel look. Many cellulite treatments are sold, but there is little solid evidence that they work, so we need a topical approach that actually reduces the look of cellulite and smooths rough skin.",
+    "what_we_made": "We made a topical skin care composition, and a method of applying it to areas with cellulite or rough texture, that is centered on a mixture of caffeine, escin and a water-alcohol extract of the brown alga Ascophyllum nodosum. In fuller versions, the mixture is combined with blackberry (Rubus fruticosus) extract, preferably water-ethanol, argan kernel oil, Coleus barbatus extract and glycolic acid.",
+    "how_it_works": "We believe the ingredients act together, possibly synergistically, on several targets. They are intended to boost fat breakdown in fat cells and triglyceride release, slow fat cell maturation, and shrink larger fat cells, roughly 40 to 160 micrometers across. Glycolic acid and the other actives are expected to speed skin renewal and thicken the epidermis, which may also improve firmness and elasticity.",
+    "results_or_examples": "We describe the composition as able to shrink a share of the larger fat cells in the treated area, increase epidermal thickness and raise triglyceride release from fat cells. The expected visible outcome is shallower, less pronounced dimples, a smaller peak-to-valley difference, and smoother, flatter-looking skin. The material we have states these as target ranges, not as specific measured data from a given study.",
+    "what_might_be_new": "The likely novelty is the specific pairing of caffeine, escin and an Ascophyllum nodosum water-alcohol extract, used topically for cellulite and skin texture. A second possible point is the further combination with blackberry extract, argan oil, Coleus barbatus extract and glycolic acid, which addresses both fat cells and surface renewal in a single product."
+   },
+   "gold": [
+    "FR2837386A1",
+    "US20070166405A1",
+    "US20080317879A1",
+    "US20130149398A1"
+   ],
+   "gold_excluded": [
+    "US9463155B2"
+   ],
+   "eligible_pool": 450,
+   "keyword": {
+    "top10": [
+     "WO2010067327A1",
+     "WO2001017498A1",
+     "US20110229538A1",
+     "US20070166405A1",
+     "CN1512889A",
+     "US9486400B2",
+     "CN1378441A",
+     "US20070155869A1",
+     "US20130187095A1",
+     "WO2003006009A1"
+    ],
+    "hits": [
+     "US20070166405A1"
+    ],
+    "recall": 0.25,
+    "passed": false,
+    "ranks": [
+     4
+    ]
+   },
+   "agent": {
+    "top10": [
+     "FR2490492A1",
+     "CN1512889A",
+     "FR2837386A1",
+     "US20110229538A1",
+     "CN1638717A",
+     "WO2003006009A1",
+     "US20080193399A1",
+     "US20040034098A1",
+     "US20110158922A1",
+     "US5648395A"
+    ],
+    "hits": [
+     "FR2837386A1"
+    ],
+    "recall": 0.25,
+    "passed": false,
+    "ranks": [
+     3
+    ],
+    "memo": {
+     "summary": "Topical anti-cellulite composition and method of applying it to cellulite or rough-textured skin. The core is caffeine, escin and a water-alcohol extract of Ascophyllum nodosum. Fuller versions add blackberry (Rubus fruticosus) water-ethanol extract, argan kernel oil, Coleus barbatus extract and glycolic acid. The intended effects are more lipolysis and triglyceride release, less adipocyte maturation, shrinkage of larger adipocytes (about 40-160 \u00b5m) and a thicker epidermis, giving a smoother, less dimpled surface. No measured data is reported; the effects are stated as targets. The closest shortlisted art is FR2490492A1, which appears to disclose a topical anti-cellulite xanthine base plus seaweed extract (including aqueous-alcoholic extracts) with synergy. Escin appears separately in an anti-cellulite complex (CN1512889A). No shortlisted abstract appears to disclose the full core triad, A. nodosum specifically for cellulite, or the extended five-part blend.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "Topical composition containing caffeine (a xanthine/methylxanthine lipolytic) for cellulite."
+      },
+      {
+       "id": "F2",
+       "text": "Escin included in the same topical anti-cellulite composition alongside caffeine."
+      },
+      {
+       "id": "F3",
+       "text": "A water-alcohol extract of the brown alga Ascophyllum nodosum as the third core active, combined with caffeine and escin."
+      },
+      {
+       "id": "F4",
+       "text": "Method of topically applying the composition to skin showing cellulite or rough texture to reduce dimpling and peak-to-valley height, shrink larger adipocytes (about 40-160 \u00b5m), raise triglyceride release and increase epidermal thickness."
+      },
+      {
+       "id": "F5",
+       "text": "Extended blend that further adds blackberry (Rubus fruticosus) water-ethanol extract, argan kernel oil, Coleus barbatus extract and glycolic acid, targeting both adipocytes and epidermal renewal."
+      }
+     ],
+     "references": [
+      {
+       "pub": "FR2490492A1",
+       "features_disclosed": [
+        "F1",
+        "F4"
+       ],
+       "why": "Appears to disclose topical anti-cellulite creams and gels combining a xanthine base (preferably theophylline) with a seaweed extract that can be aqueous-alcoholic, with a synergistic effect. This is close to caffeine plus brown algal extract, though no species, escin or caffeine specifically is named in the abstract."
+      },
+      {
+       "pub": "CN1512889A",
+       "features_disclosed": [
+        "F2"
+       ],
+       "why": "Appears to disclose a cosmetic composition for local adiposity and cellulite containing an escin/\u03b2-sitosterol phospholipid complex, optionally with Coleus forskohlii extract. This bears on escin for cellulite and on a Coleus species, but the abstract does not mention caffeine or algae."
+      },
+      {
+       "pub": "FR2837386A1",
+       "features_disclosed": [
+        "F3"
+       ],
+       "why": "Appears to disclose cosmetic compositions containing Ascophyllum nodosum extract (with Halopteris). The abstract states no anti-cellulite use and no caffeine or escin."
+      },
+      {
+       "pub": "US20110229538A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose topical compositions with brown algae extract plus ascorbic acid and botanicals. It is relevant only as background on brown algae in skin care, with no cellulite, caffeine or escin stated."
+      },
+      {
+       "pub": "CN1638717A",
+       "features_disclosed": [
+        "F4"
+       ],
+       "why": "Appears to disclose slimming compositions applied to body areas that combine phytosphingosine with lipolytic agents such as phosphodiesterase inhibitors (a class that includes caffeine). This is general background for a topical lipolytic approach."
+      },
+      {
+       "pub": "WO2003006009A1",
+       "features_disclosed": [
+        "F4"
+       ],
+       "why": "Appears to disclose topical cellulite treatment that promotes lipolysis and inhibits lipogenesis in adipocytes using CLA plus an azole. This is relevant to the claimed mechanism and method but not to the actives."
+      },
+      {
+       "pub": "US20080193399A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose a cosmetic composition with argan oil (plus Aloe). It is only background for the argan oil component of F5, with no cellulite context."
+      },
+      {
+       "pub": "US20040034098A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose topical retinoids increasing epidermal thickness. This is relevant to the epidermal-thickening effect, not to the claimed actives."
+      },
+      {
+       "pub": "US20110158922A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose a multi-active topical composition with at least 10 actives covering activities including anti-cellulite and cellular renewal. Its unspecified actives could matter if the full document lists caffeine, escin or algae."
+      },
+      {
+       "pub": "US5648395A",
+       "features_disclosed": [],
+       "why": "Appears to disclose topical alpha-hydroxy acid compositions for skin conditions. This is background for the glycolic acid component, not in a cellulite blend."
+      }
+     ],
+     "likely_new": [
+      "F3",
+      "F5"
+     ],
+     "recommendation": "narrow_scope",
+     "rationale": "The generic concept of a xanthine plus seaweed extract (including hydroalcoholic extracts) for topical cellulite treatment, with synergy, appears to be disclosed by FR2490492A1. Escin appears in anti-cellulite compositions in CN1512889A. A claim to caffeine plus brown seaweed extract for cellulite therefore looks exposed, and adding escin may be challenged as an obvious combination of these two documents. The specific triad of caffeine, escin and an A. nodosum water-alcohol extract does not appear in any single shortlisted abstract. The extended blend with blackberry extract, argan oil, Coleus barbatus and glycolic acid appears absent from the shortlist. Drafting should focus on the specific triad, defined amounts and ratios, the extended blend, and any measured synergistic or unexpected results. Because the disclosure has no data, comparative testing would materially strengthen a non-obviousness position. The shortlist is abstract-only, so full texts of FR2490492A1, CN1512889A and US20110158922A1 should be reviewed before drafting.",
+     "questions_for_inventor": [
+      "What concentration ranges and weight ratios of caffeine, escin and Ascophyllum nodosum extract are used, and which are preferred?",
+      "How is the A. nodosum extract made (solvent ratio, plant part, drug-to-extract ratio, standardization such as fucoidan or phlorotannin content)? Is it a commercial ingredient, and if so which one?",
+      "Do you have any in vitro data (adipocyte lipolysis, triglyceride release, adipocyte differentiation, cell size) or clinical data (profilometry, ultrasound epidermal thickness) comparing the triad against each active alone or in pairs, to support synergy?",
+      "Why was escin chosen over other venotonic or anti-edema actives? Have you observed an unexpected effect from the escin-caffeine-algae combination?",
+      "What are the amounts and the role of blackberry extract, argan oil, Coleus barbatus extract and glycolic acid? Is Coleus barbatus standardized to forskolin, and what is the glycolic acid level and pH?",
+      "What vehicle and format are used (gel, cream, serum), and are there any delivery features such as encapsulation or penetration enhancers?",
+      "Has the composition or any similar product been sold, sampled, presented or published, and when?",
+      "Are you aware of competitor products combining caffeine with algae or escin for cellulite?"
+     ]
+    },
+    "queries": [
+     "topical anti-cellulite composition caffeine escin Ascophyllum nodosum extract",
+     "cellulite cream brown algae seaweed extract lipolysis adipocyte triglyceride release",
+     "Rubus fruticosus blackberry extract argan oil Coleus barbatus forskolin cellulite",
+     "glycolic acid alpha hydroxy acid epidermal thickness cellulite skin texture dimples",
+     "method reducing appearance of cellulite applying slimming composition adipocyte size reduction",
+     "aescin horse chestnut methylxanthine slimming topical formulation orange peel skin"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "FR2837386A1",
+     "US20070166405A1"
+    ]
+   }
+  },
+  {
+   "pub": "US10363209B2",
+   "split": "dev",
+   "title": "Cosmetic composition",
+   "priority_date": "2012-10-11",
+   "disclosure": {
+    "title": "Moisturizer with particles carrying a reduced, color-hidden dye that develops tint on skin",
+    "problem": "Even skin tone usually needs heavy loadings of white pigments like titanium dioxide or zinc oxide, which feel poor and can leave an ashen, patchy look that worsens as the product dries. Adding red or purple colorant can offset the whitening, but even tiny amounts make the product look like tinted make-up in the pack, which moisturizer users do not want. Hiding color inside breakable beads has been tried, but the beads may rupture unevenly and leave streaks.",
+    "what_we_made": "We made a cosmetic composition, such as a moisturizer, in which particles are dispersed in a cosmetically acceptable carrier. Each particle holds a redox dye together with a reducing agent. We also worked out a process for making the particles and the finished cosmetic that contains them.",
+    "how_it_works": "A redox dye has different colors in its oxidized and reduced forms, and we prefer leuco dyes, where one form is colorless. The reducing agent in the particle keeps the dye in its reduced, low-color state so the product looks like an ordinary moisturizer in the pack. After application, as the product dries on skin, the dye is expected to shift to its colored form and gradually build a more natural tone that counters pigment whitening, without relying on beads being crushed.",
+    "results_or_examples": "Our available description does not report test results or worked examples. It defines particle size as the diameter seen by electron microscopy (preferably SEM), using the largest dimension for non-spherical particles.",
+    "what_might_be_new": "Pairing a redox or leuco dye with a reducing agent inside the same dispersed particle, so color stays hidden in the pack and develops on skin during drying, may be new. This gives gradual, even color correction without frangible beads and allows low-pigment, good-feeling moisturizers."
+   },
+   "gold": [
+    "US4844902A",
+    "EP1172083A2",
+    "US20050049157A1",
+    "US20060057084A1",
+    "US20090018047A1",
+    "US20090093063A1",
+    "US20110008399A1",
+    "US20110229536A1",
+    "US20130129652A1",
+    "US20130302388A1",
+    "US8663998B2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 446,
+   "keyword": {
+    "top10": [
+     "US20100266647A1",
+     "US8663998B2",
+     "US20070237730A1",
+     "DE102004039631A1",
+     "KR20030071893A",
+     "US20090155321A1",
+     "JPS63148963A",
+     "US20080038302A1",
+     "US20090093063A1",
+     "US20050084510A1"
+    ],
+    "hits": [
+     "US20090093063A1",
+     "US8663998B2"
+    ],
+    "recall": 0.18181818181818182,
+    "passed": false,
+    "ranks": [
+     9,
+     2
+    ]
+   },
+   "agent": {
+    "top10": [
+     "US8663998B2",
+     "US20090093063A1",
+     "US20090155321A1",
+     "WO2009138978A2",
+     "US20110229536A1",
+     "CN102088946A",
+     "US20060057084A1",
+     "US20080038302A1",
+     "US20100266647A1",
+     "US20050049157A1"
+    ],
+    "hits": [
+     "US20050049157A1",
+     "US20060057084A1",
+     "US20090093063A1",
+     "US20110229536A1",
+     "US8663998B2"
+    ],
+    "recall": 0.45454545454545453,
+    "passed": false,
+    "ranks": [
+     10,
+     7,
+     2,
+     5,
+     1
+    ],
+    "memo": {
+     "summary": "The disclosure describes a leave-on cosmetic (e.g., a moisturizer) in which dispersed particles each contain a redox dye (preferably a leuco dye) together with a reducing agent. The reducing agent holds the dye in its reduced, low-color form so the product looks untinted in the pack; on skin, as the product dries, the dye is expected to shift to its colored form and offset whitening from TiO2/ZnO without relying on frangible beads. Within this shortlist, the closest art is (a) US8663998B2, a non-cosmetic redox indicator system that uses a reduction initiator and an oxygen-triggered color return; (b) US20090093063A1, an encapsulated colorless dye in a hand sanitizer for coverage indication; and (c) cosmetic encapsulated-colorant art (US20090155321A1, the WO2009138978A2 family, US20060057084A1) that hides color in beads or microcapsules. Based on abstracts alone, no shortlisted document appears to put a redox/leuco dye and a reducing agent together in the same dispersed particle in a skin-tone-correcting moisturizer.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "A cosmetic composition, such as a moisturizer, with particles dispersed in a cosmetically acceptable carrier."
+      },
+      {
+       "id": "F2",
+       "text": "Each particle contains a redox dye, i.e., a dye with different colors in its oxidized and reduced forms, preferably a leuco dye where one form is colorless."
+      },
+      {
+       "id": "F3",
+       "text": "The same particle also contains a reducing agent that keeps the dye in its reduced, low-color state, so the product does not look tinted in the pack."
+      },
+      {
+       "id": "F4",
+       "text": "After application, as the product dries on skin, the dye converts (e.g., by oxidation) to its colored form and gradually builds tint, without the particles needing to be mechanically ruptured."
+      },
+      {
+       "id": "F5",
+       "text": "The color developed on skin corrects tone, offsetting the ashen whitening from white pigments such as TiO2/ZnO and allowing low-pigment, good-feeling formulas."
+      },
+      {
+       "id": "F6",
+       "text": "A process for making the dye/reducing-agent particles and the finished cosmetic, with particle size defined as the SEM-measured diameter (largest dimension for non-spherical particles)."
+      }
+     ],
+     "references": [
+      {
+       "pub": "US8663998B2",
+       "features_disclosed": [
+        "F2",
+        "F3"
+       ],
+       "why": "Appears to disclose a color-changeable dye combining a redox indicator with a reduction reaction initiator and an electron donor; it changes color on reduction and returns to its first color on oxygen exposure. However, it appears to be a use-time indicator for disposable products, not particles in a skin cosmetic."
+      },
+      {
+       "pub": "US20090093063A1",
+       "features_disclosed": [
+        "F1",
+        "F2"
+       ],
+       "why": "Appears to disclose a topical hand sanitizer containing an encapsulated dye that is colorless until exposed to a reactant or condition, then develops color. The purpose is coverage indication, and no reducing agent or tone correction is mentioned."
+      },
+      {
+       "pub": "US20090155321A1",
+       "features_disclosed": [
+        "F1",
+        "F5"
+       ],
+       "why": "Appears to disclose a cosmetic with coated beads holding a coloring agent in a carrier to give a healthy skin appearance, with the bead exterior hiding the internal color. This is the bead-based hidden-color approach the disclosure seeks to avoid; no redox dye or reducing agent is mentioned."
+      },
+      {
+       "pub": "WO2009138978A2",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose topical cosmetic compositions with microencapsulated colorants that change color on application to skin, for indication or aesthetic effect. The abstract does not mention redox/leuco dyes or a reducing agent."
+      },
+      {
+       "pub": "US20110229536A1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Same family as WO2009138978A2: topical compositions with microencapsulated colorants that change color on skin."
+      },
+      {
+       "pub": "CN102088946A",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Same family as WO2009138978A2, with the same microencapsulated color-changing topical composition."
+      },
+      {
+       "pub": "US20060057084A1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose color aggregates in personal care products that change color when mechanical energy is applied during use. This is a rupture/shear mechanism, not redox development on drying."
+      },
+      {
+       "pub": "US20080038302A1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose collapsible water-containing capsules that hold pigments, i.e., a hidden-pigment capsule format released on application. It is mechanical rather than chemical."
+      },
+      {
+       "pub": "US20100266647A1",
+       "features_disclosed": [
+        "F5"
+       ],
+       "why": "Appears to address a natural skin look using TiO2 combined with other color pigments in a film. This is the conventional pigment-balancing approach, with no hidden or developing dye."
+      },
+      {
+       "pub": "US20050049157A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose a single-phase composition whose indicator changes color over time during use (a cleansing timer). It is a time-based color development concept but appears unrelated to particles, reducing agents or skin tone."
+      }
+     ],
+     "likely_new": [
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+     ],
+     "recommendation": "proceed_to_draft",
+     "rationale": "Redox indicators held in a reduced state by a reductant are known in non-cosmetic indicator art (US8663998B2). Hidden or encapsulated colorants in cosmetics are also known (US20090155321A1, the WO2009138978A2 family, US20060057084A1). However, no abstract appears to combine a redox/leuco dye and a reducing agent within the same dispersed particle in a skin care carrier, with color developing on drying to counter white-pigment whitening. Obviousness from combining US8663998B2 with US20090155321A1 or WO2009138978A2 is a real risk, especially since there are no examples. Claims should therefore be drafted with fallback positions (specific dye classes, reducing agents, ratios, particle matrix and size, pigment levels), and supporting data should be obtained before filing. Full-text review of the closest references is advised, since abstracts are partial.",
+     "questions_for_inventor": [
+      "Which specific redox/leuco dyes and reducing agents have you used or considered (e.g., ascorbic acid, sulfites, thiols), and in what dye-to-reductant ratios?",
+      "What is the particle matrix (polymer, wax, silica, hydrogel, etc.), and is it a core-shell, matrix or porous particle? What particle size range do you prefer?",
+      "What triggers color development on skin (air oxidation, water loss, pH change, skin enzymes), and how long does full color take to develop?",
+      "How much white pigment (TiO2/ZnO) does the composition contain, and what dye loading is needed to offset whitening?",
+      "Do you have any data (in-pack color stability, color development on skin, colorimetry such as L*a*b*, shelf-life against premature oxidation) or worked formulation examples?",
+      "How is in-pack oxidation prevented over shelf life (packaging, oxygen scavengers, carrier choice), and is that part of the invention?",
+      "What are the process steps for making the particles and incorporating them into the cosmetic, and are any of them unusual?",
+      "Are you aware of prior products or publications using leuco or redox dyes in self-developing tints or skin care, beyond those on this list?",
+      "Has the concept been disclosed publicly or to third parties (suppliers, consumer tests) before now?"
+     ]
+    },
+    "queries": [
+     "cosmetic composition particles comprising redox dye and reducing agent dispersed in carrier",
+     "leuco dye colorless reduced form oxidizes on skin color development cosmetic",
+     "moisturizer color changing on application oxidation of dye tint develops upon drying",
+     "encapsulated dye particles skin tone correction counteract whitening titanium dioxide zinc oxide",
+     "process for preparing particles containing leuco dye and antioxidant reducing agent ascorbic acid sulfite",
+     "color-change skin care cream white in pack colored on skin without rupturable beads"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "EP1172083A2",
+     "US20050049157A1",
+     "US20060057084A1",
+     "US20090018047A1",
+     "US20090093063A1",
+     "US20110229536A1",
+     "US20130129652A1",
+     "US8663998B2"
+    ]
+   }
+  },
+  {
+   "pub": "US10668000B2",
+   "split": "dev",
+   "title": "Peptides, compositions comprising them and uses in particular cosmetic uses",
+   "priority_date": "2014-05-22",
+   "disclosure": {
+    "title": "Capped Pro-Pro-Xaa tripeptides for stimulating dermal matrix synthesis in cosmetic skin care",
+    "problem": "As skin ages, dermal fibroblasts make less collagen I, elastin and fibronectin, and the dermal-epidermal junction loses collagen IV and laminins, which leads to thinner, less firm and less elastic skin and wrinkles. Existing matrix-boosting peptides are available, but we want new, short peptides that can drive synthesis of these key matrix molecules for anti-aging care.",
+    "what_we_made": "We designed a family of short peptides built around two proline units (or proline analogues) followed by one of leucine, arginine, lysine, alanine, serine or aspartic acid. At least one end of the peptide is chemically capped: the N-terminus with an acyl or sulfonyl group, and/or the C-terminus as an ester or amide. We also made compositions containing these peptides for topical or oral cosmetic and dermopharmaceutical use on skin and its appendages.",
+    "how_it_works": "The peptides are intended to act as signalling molecules on dermal fibroblasts to boost production of extracellular matrix components, including collagen I, collagen IV and elastin, and in our aims also fibronectin and laminins. The end-capping groups (for example fatty acyl chains or amides) are chosen from a broad range of alkyl, aryl and related groups, which can tune properties such as stability and skin penetration. One specific hypoxanthine-capped Pro-Pro-Arg variant is excluded from the family.",
+    "results_or_examples": "We target uses such as anti-aging, anti-wrinkle, firming, toning, improving elasticity and suppleness, increasing skin density and volume, restructuring, reducing stretch marks, and improving barrier and hydration. The material we have here describes the intended stimulation of matrix synthesis but does not report specific test data or numbers.",
+    "what_might_be_new": "Earlier proline-proline containing peptides were mainly uncapped milk-derived sequences proposed for oral use. What may be new is the specific Pro-Pro-Xaa core with the defined set of third residues combined with mandatory terminal capping, and its use to stimulate both dermal matrix and dermal-epidermal junction proteins for cosmetic benefits."
+   },
+   "gold": [
+    "US4687840A",
+    "US5298621A",
+    "US20110092431A1",
+    "WO2012176172A2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 465,
+   "keyword": {
+    "top10": [
+     "US20020098213A1",
+     "US4687840A",
+     "WO1999062481A1",
+     "US20110086060A1",
+     "US6372717B1",
+     "WO1998007744A1",
+     "WO2010067327A1",
+     "US20110158922A1",
+     "US20040034098A1",
+     "US5871791A"
+    ],
+    "hits": [
+     "US4687840A"
+    ],
+    "recall": 0.25,
+    "passed": false,
+    "ranks": [
+     2
+    ]
+   },
+   "agent": {
+    "top10": [
+     "EP0464009A2",
+     "US5298621A",
+     "WO2010071132A1",
+     "US20110092431A1",
+     "US4687840A",
+     "US6372717B1",
+     "WO1998007744A1",
+     "WO2012166810A1",
+     "US20120288478A1",
+     "US8022038B2"
+    ],
+    "hits": [
+     "US4687840A",
+     "US5298621A",
+     "US20110092431A1"
+    ],
+    "recall": 0.75,
+    "passed": true,
+    "ranks": [
+     5,
+     2,
+     4
+    ],
+    "memo": {
+     "summary": "Disclosure: a family of short peptides with a Pro-Pro-Xaa core (Pro or proline analogues at positions 1-2; Xaa = Leu, Arg, Lys, Ala, Ser or Asp), with mandatory terminal capping (N-acyl/sulfonyl and/or C-terminal ester/amide), excluding a hypoxanthine-capped Pro-Pro-Arg. They are formulated for topical or oral cosmetic/dermopharmaceutical use to stimulate dermal ECM (collagen I, elastin, fibronectin) and DEJ proteins (collagen IV, laminins) for anti-aging benefits. No test data are reported. The closest art falls into three groups. (1) Uncapped milk-derived Xaa-Pro-Pro(-Xaa) peptides for oral anti-aging and collagen promotion (WO2010071132A1, US20110092431A1). (2) Uncapped Pro-Pro-Arg/Lys peptides for hypotension (US4687840A). (3) Hypoxanthine-linked Pro-Pro-Arg for immunomodulation (EP0464009A2 / US5298621A), which the inventors have already carved out. Capped cosmetic peptide formulas exist for other sequences (US6372717B1 Tyr-Arg; WO2012166810A1 GHK). On these abstracts, no single reference appears to combine a capped Pro-Pro-Xaa tripeptide with dermal matrix stimulation.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "Tripeptide core Pro-Pro-Xaa (prolines may be proline analogues), where Xaa is one of Leu, Arg, Lys, Ala, Ser or Asp"
+      },
+      {
+       "id": "F2",
+       "text": "Mandatory chemical capping of at least one terminus: N-terminal acyl (e.g. fatty acyl) or sulfonyl group and/or C-terminal ester or amide, chosen from alkyl, aryl and related groups to tune stability and skin penetration"
+      },
+      {
+       "id": "F3",
+       "text": "Exclusion of the hypoxanthine-capped Pro-Pro-Arg derivative from the claimed family"
+      },
+      {
+       "id": "F4",
+       "text": "Use of the peptides on dermal fibroblasts to stimulate synthesis of dermal matrix components (collagen I, elastin, fibronectin) and dermal-epidermal junction components (collagen IV, laminins)"
+      },
+      {
+       "id": "F5",
+       "text": "Topical or oral cosmetic/dermopharmaceutical compositions for skin and appendages, aimed at anti-aging, anti-wrinkle, firming, elasticity, density/volume, stretch marks, barrier and hydration"
+      }
+     ],
+     "references": [
+      {
+       "pub": "EP0464009A2",
+       "features_disclosed": [
+        "F1",
+        "F2"
+       ],
+       "why": "Appears to disclose prolyl-prolyl-arginine (and leucyl-arginine etc.) N-linked to a hypoxanthine-alkyl moiety, i.e. an N-capped Pro-Pro-Arg, but for immunomodulation via oral/parenteral routes, with no skin or matrix use. The disclosure's proviso appears drafted to exclude exactly this compound."
+      },
+      {
+       "pub": "US5298621A",
+       "features_disclosed": [
+        "F1",
+        "F2"
+       ],
+       "why": "Family member of EP0464009A2; appears to disclose the same hypoxanthine-derivatised Pro-Pro-Arg for immunomodulating pharmaceutical compositions."
+      },
+      {
+       "pub": "WO2010071132A1",
+       "features_disclosed": [
+        "F4",
+        "F5"
+       ],
+       "why": "Appears to disclose Pro-Pro-containing peptides (e.g. Ile-Pro-Pro-Leu, Ile-Pro-Pro, Val-Pro-Pro) for oral anti-skin-aging use and collagen production promotion. The sequences have Pro-Pro internally or C-terminally rather than a Pro-Pro-Xaa N-terminal tripeptide, and the abstract mentions no capping."
+      },
+      {
+       "pub": "US20110092431A1",
+       "features_disclosed": [
+        "F4",
+        "F5"
+       ],
+       "why": "Counterpart of WO2010071132A1; appears to disclose the same uncapped Pro-Pro-containing peptides for oral skin-aging inhibition and collagen production. Ile-Pro-Pro-Leu contains a Pro-Pro-Leu motif within a longer peptide."
+      },
+      {
+       "pub": "US4687840A",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose the peptides Pro-Pro-Arg and Pro-Pro-Lys (X-Y where X is Pro-Pro and Y is Arg or Lys) as hypotensive agents. No terminal capping or skin use is indicated in the abstract, so it may anticipate the bare sequences for some Xaa."
+      },
+      {
+       "pub": "US6372717B1",
+       "features_disclosed": [
+        "F2",
+        "F5"
+       ],
+       "why": "Appears to disclose a cosmetic dipeptide formula with an N-acyl C1-C20 cap and a C-terminal ester/amide cap, a very similar capping scheme. The sequence is Tyr-Arg and the effect is soothing, not matrix synthesis."
+      },
+      {
+       "pub": "WO1998007744A1",
+       "features_disclosed": [
+        "F2",
+        "F5"
+       ],
+       "why": "PCT counterpart of US6372717B1; appears to show the same acyl/ester/amide capping scheme on a cosmetic peptide."
+      },
+      {
+       "pub": "WO2012166810A1",
+       "features_disclosed": [
+        "F2",
+        "F5"
+       ],
+       "why": "Appears to disclose a lipophilic acyl (e.g. palmitoyl) derivatised tripeptide GHK in topical formulations to treat aged skin. This supports the obviousness of fatty-acyl capping of short cosmetic peptides."
+      },
+      {
+       "pub": "US20120288478A1",
+       "features_disclosed": [
+        "F4",
+        "F5"
+       ],
+       "why": "Appears to disclose a topical composition in which tripeptide-1 promotes fibronectin and laminin production. Peptide stimulation of DEJ/matrix proteins is therefore known, though with a different sequence."
+      },
+      {
+       "pub": "US8022038B2",
+       "features_disclosed": [
+        "F4"
+       ],
+       "why": "Appears to disclose collagen-promoting peptides (Gly-Pro-Hyp, Gly-His-Lys, etc.) for type I collagen production by human skin fibroblasts. Different sequences, no capping."
+      }
+     ],
+     "likely_new": [
+      "F3"
+     ],
+     "recommendation": "narrow_scope",
+     "rationale": "The bare Pro-Pro-Arg and Pro-Pro-Lys sequences appear in US4687840A. An N-capped (hypoxanthine) Pro-Pro-Arg appears in EP0464009A2/US5298621A, though this is addressed by the proviso. Pro-Pro-containing peptides for oral anti-aging and collagen promotion appear in WO2010071132A1/US20110092431A1. Acyl/amide capping of cosmetic peptides is well known (US6372717B1, WO2012166810A1). None of the abstracts appears to show a capped Pro-Pro-Xaa tripeptide used to stimulate dermal/DEJ matrix synthesis, so the combination may be new. However, the breadth of the proposed genus is a concern: broad capping groups, proline analogues, and Xaa including Arg/Lys whose uncapped forms are known. Inventive step is also exposed given generic peptide-capping art, and there is no efficacy data. A narrower scope is advisable: specific capped species (e.g. a named fatty acyl with a C-terminal amide), selected Xaa residues, and cosmetic use claims backed by data showing matrix-protein stimulation. Full texts of the cited documents should be checked, since abstracts are partial and the WO2010071132A1 family may disclose additional sequences or derivatives.",
+     "questions_for_inventor": [
+      "Which specific capped peptides have actually been synthesised (exact sequence, N-cap, C-cap), and which do you consider the lead compounds?",
+      "Do you have any in vitro data (e.g. fibroblast collagen I, collagen IV, elastin, fibronectin, laminin expression or protein levels) or ex vivo/clinical data, including effective concentrations and comparison with uncapped Pro-Pro-Xaa or known peptides such as palmitoyl pentapeptide?",
+      "Is there evidence that capping is essential, e.g. that uncapped Pro-Pro-Arg/Lys/Leu are inactive or less stable or penetrating, which could support an unexpected effect?",
+      "Which proline analogues (e.g. hydroxyproline, other ring-modified prolines) are actually contemplated or tested, and do they retain activity?",
+      "Do all six third residues (Leu, Arg, Lys, Ala, Ser, Asp) show activity, or only some?",
+      "Are you aware of other published capped Pro-Pro peptides or commercial cosmetic ingredients based on Pro-Pro-Xaa, including your own prior disclosures, posters or supplier data sheets?",
+      "What topical concentration ranges and formulation types are envisaged, and has the oral route been tested?",
+      "Has there been any public disclosure, supplier sharing or sampling of these peptides before the planned filing date?"
+     ]
+    },
+    "queries": [
+     "tripeptide proline proline leucine arginine lysine cosmetic skin anti-aging",
+     "acylated peptide N-acyl palmitoyl Pro-Pro amide topical cosmetic composition",
+     "peptide stimulating collagen I collagen IV elastin synthesis dermal fibroblasts",
+     "peptide increasing fibronectin laminin dermal-epidermal junction anti-wrinkle firming",
+     "milk-derived tripeptide Val-Pro-Pro Ile-Pro-Pro oral skin elasticity",
+     "cosmetic peptide derivatives formula R1-AA-R2 extracellular matrix synthesis stretch marks"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "US4687840A",
+     "US5298621A",
+     "US20110092431A1"
+    ]
+   }
+  },
+  {
+   "pub": "US10888509B2",
+   "split": "dev",
+   "title": "Topical skin compositions for treating wrinkles",
+   "priority_date": "2013-08-15",
+   "disclosure": {
+    "title": "Topical wrinkle treatment combining guggul (Commiphora mukul) resin with ornithine, retinol and hyaluronic acid",
+    "problem": "Fine lines and wrinkles, especially on the face and around the eyes, are among the most noticed signs of skin aging. Current options either just cover wrinkles with makeup, which does nothing for the cause, or rely on nerve-blocking injectables that carry side effects. Creams that claim to hydrate or boost collagen have generally given disappointing results.",
+    "what_we_made": "We developed a leave-on topical composition that applies Commiphora mukul resin, or an extract containing its oleo gum resin, directly onto a fine line or wrinkle. In our preferred blend the resin is combined with ornithine, retinol and hyaluronic acid or one of its salts such as sodium hyaluronate. The product can be formulated to dry clear, so it does not flake or ball up when foundation, sunscreen or moisturizer is applied over it.",
+    "how_it_works": "We believe the resin physically fills the wrinkle crease while hyaluronic acid draws water into the area, which gives a fast visible smoothing. Retinol and ornithine are meant to act on the underlying causes of wrinkle formation over time. We also found that the resin itself promotes adipogenesis, and together with retinol and ornithine this is expected to keep improving wrinkles with continued use.",
+    "results_or_examples": "We observed that applying the composition reduced the visible depth of wrinkles almost immediately, within about three minutes and preferably within one minute, while also stimulating adipogenesis in skin. The composition is intended for all six common wrinkle zones: forehead, between the brows, crow's feet, smile lines, vertical lip lines and marionette lines. No specific measured values are reported here.",
+    "what_might_be_new": "What may be new is using Commiphora mukul oleo gum resin topically as a wrinkle filler, along with our finding that it has adipogenic activity in skin. Pairing it with ornithine, retinol and hyaluronic acid gives a single product that smooths wrinkles right away and also treats them over time, in a clear-drying base that layers well under other products."
+   },
+   "gold": [
+    "US6630177B1",
+    "US20150010615A1",
+    "US10312377B2"
+   ],
+   "gold_excluded": [
+    "US9642793B2",
+    "US9833404B2",
+    "US10391049B2"
+   ],
+   "eligible_pool": 455,
+   "keyword": {
+    "top10": [
+     "US4826828A",
+     "KR20090027295A",
+     "US6159480A",
+     "US20050163811A1",
+     "US6630177B1",
+     "KR20080046794A",
+     "KR100846125B1",
+     "US20030134780A1",
+     "US20110027327A1",
+     "US9486400B2"
+    ],
+    "hits": [
+     "US6630177B1"
+    ],
+    "recall": 0.3333333333333333,
+    "passed": false,
+    "ranks": [
+     5
+    ]
+   },
+   "agent": {
+    "top10": [
+     "US6630177B1",
+     "US20150010615A1",
+     "US5972341A",
+     "US7414021B2",
+     "US5997890A",
+     "US6767924B2",
+     "US4826828A",
+     "US8466128B2",
+     "US20050058677A1",
+     "US20060257346A1"
+    ],
+    "hits": [
+     "US6630177B1",
+     "US20150010615A1"
+    ],
+    "recall": 0.6666666666666666,
+    "passed": true,
+    "ranks": [
+     1,
+     2
+    ],
+    "memo": {
+     "summary": "The disclosure is a leave-on topical wrinkle product. It applies Commiphora mukul (guggul) oleo gum resin or extract directly onto wrinkles as a physical filler, preferably combined with ornithine, retinol and hyaluronic acid or sodium hyaluronate, in a clear-drying base that layers under other products. The inventors report immediate smoothing (within about 1 to 3 minutes) and adipogenic activity of the resin in skin, but give no measured values. The shortlist appears to already disclose guggul extracts as topical anti-wrinkle agents (US6630177B1), and each co-active is known separately for skin or wrinkle use. No shortlisted abstract appears to disclose the four-part combination, the adipogenic finding, or the clear-drying layerable base. One guggul reference (US20150010615A1) appears to teach the opposite of adipogenesis.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "Leave-on topical application of Commiphora mukul resin, or an extract containing its oleo gum resin, directly onto a fine line or wrinkle, where the resin acts as a physical filler of the wrinkle crease."
+      },
+      {
+       "id": "F2",
+       "text": "Use of the Commiphora mukul resin to promote adipogenesis in skin, as a mechanism for progressive wrinkle improvement."
+      },
+      {
+       "id": "F3",
+       "text": "A single composition combining Commiphora mukul oleo gum resin with ornithine, retinol, and hyaluronic acid or a salt such as sodium hyaluronate."
+      },
+      {
+       "id": "F4",
+       "text": "Dual-action effect: immediate visible reduction in wrinkle depth within about 3 minutes (preferably within 1 minute), plus continued improvement with repeated use."
+      },
+      {
+       "id": "F5",
+       "text": "A clear-drying formulation that does not flake or ball up when foundation, sunscreen or moisturizer is applied over it."
+      },
+      {
+       "id": "F6",
+       "text": "Targeted application to the six common wrinkle zones: forehead, glabella, crow's feet, smile lines, vertical lip lines and marionette lines."
+      }
+     ],
+     "references": [
+      {
+       "pub": "US6630177B1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "The abstract describes compounds and extracts from Commiphora mukul that are effective cosmetic agents against wrinkles, which appears to anticipate topical guggul use for wrinkles in broad terms. It does not appear to mention a filling mechanism, adipogenesis, or the co-actives."
+      },
+      {
+       "pub": "US20150010615A1",
+       "features_disclosed": [],
+       "why": "This abstract covers supercritical CO2 guggul resin extracts with skin uses such as damaged skin and dryness. It appears to teach that guggul inhibits pre-adipocyte to adipocyte transformation, which seems to contradict the claimed adipogenic finding (F2). That matters both for credibility and as an argument that F2 is non-obvious."
+      },
+      {
+       "pub": "US5972341A",
+       "features_disclosed": [],
+       "why": "This is the same Commiphora mukul extract family as US6630177B1, but its abstract appears to concern pigmenting and melanocyte culture uses. It is relevant background on cosmetic guggul extracts."
+      },
+      {
+       "pub": "US7414021B2",
+       "features_disclosed": [],
+       "why": "This abstract describes hyaluronic acid with growth factors, including retinoic acid, to stimulate fat cell production and restore facial tissue loss. It is injectable rather than topical, but it links HA, a retinoid and adipogenesis for facial aging."
+      },
+      {
+       "pub": "US5997890A",
+       "features_disclosed": [
+        "F4"
+       ],
+       "why": "The abstract appears to disclose topical compositions giving essentially immediate improvement in skin appearance plus chronic improvement from actives such as retinoids. This is the same dual immediate/long-term concept, achieved with particulates rather than guggul."
+      },
+      {
+       "pub": "US6767924B2",
+       "features_disclosed": [],
+       "why": "The abstract lists ornithine among amphoteric agents combined with polyhydroxy alpha hydroxyacids for topical treatment of skin aging. This appears to show ornithine as a known topical anti-aging ingredient, though not with guggul, retinol or HA."
+      },
+      {
+       "pub": "US4826828A",
+       "features_disclosed": [],
+       "why": "The abstract appears to disclose topical retinol compositions (0.005 to 1.0 wt%) applied to fine lines and wrinkles to reduce them. This is a known component of the combination in F3."
+      },
+      {
+       "pub": "US8466128B2",
+       "features_disclosed": [],
+       "why": "The abstract appears to disclose topical sodium hyaluronate compositions. This is another known component of the F3 combination."
+      },
+      {
+       "pub": "US20050058677A1",
+       "features_disclosed": [],
+       "why": "The abstract describes a transparent, high-haze composition with volatile oil and fillers that masks wrinkles and lip contour defects. It is related to the immediate optical or filling effect and to transparency, but it is not explicitly a clear-drying layerable base."
+      },
+      {
+       "pub": "US20060257346A1",
+       "features_disclosed": [],
+       "why": "The abstract describes a composition of silica, silicone-resin-coated elastomer and a patch component for reducing the appearance of lines and wrinkles. This is a related immediate wrinkle-appearance approach without guggul."
+      }
+     ],
+     "likely_new": [
+      "F2",
+      "F3",
+      "F5",
+      "F6"
+     ],
+     "recommendation": "narrow_scope",
+     "rationale": "Broad topical use of Commiphora mukul extracts against wrinkles (F1) appears to be disclosed by US6630177B1, so a claim to guggul alone for wrinkles is likely unpatentable. The immediate-plus-chronic concept (F4) also appears in US5997890A. Retinol, sodium hyaluronate and ornithine are each individually known in topical anti-aging products. However, no shortlisted abstract appears to disclose:\n- the specific combination of guggul oleo gum resin with ornithine, retinol and HA;\n- topical adipogenic activity of guggul resin, where US20150010615A1 appears to teach the opposite;\n- the clear-drying, non-pilling layerable base.\nClaims should focus on the four-component composition, possibly with amounts, ratios and clear-drying properties, and on a method of stimulating adipogenesis in wrinkled skin with guggul resin. That method claim needs data, given the contrary teaching. The combination may face an obviousness challenge as an aggregation of known anti-wrinkle actives, so evidence of synergy or unexpected results will be important.",
+     "questions_for_inventor": [
+      "What exact form of Commiphora mukul material is used (raw oleo gum resin, solvent or supercritical extract, guggulsterone-standardized fraction), and how does it differ from the compounds and extracts of US6630177B1?",
+      "What concentration ranges and ratios of guggul resin, ornithine, retinol and hyaluronic acid or sodium hyaluronate are used, and which are preferred?",
+      "What experimental data support adipogenesis in skin (cell assays, markers, ex vivo or clinical)? How do you reconcile it with reports (e.g. US20150010615A1) that guggul extracts inhibit pre-adipocyte differentiation?",
+      "Do you have measured data (e.g. profilometry, imaging) for wrinkle depth reduction within 1 to 3 minutes and over longer-term use, including comparisons to each ingredient alone?",
+      "Is there evidence of synergy or unexpected results from combining guggul with ornithine, retinol and HA compared with the individual actives?",
+      "What base ingredients and properties make the formula dry clear and resist flaking or pilling under foundation, sunscreen or moisturizer, and how is this tested?",
+      "What is the role of ornithine specifically, and were other amino acids or retinoids tested as alternatives?",
+      "Has the composition or concept been publicly disclosed, sold, sampled, or shared with third parties? If so, when?",
+      "Are there other dosage forms (serum, patch, pen applicator) or application regimens that should be covered?"
+     ]
+    },
+    "queries": [
+     "Commiphora mukul guggul oleo gum resin topical wrinkle composition",
+     "guggulsterone guggul extract skin anti-aging cosmetic",
+     "ornithine retinol hyaluronic acid sodium hyaluronate wrinkle cream",
+     "topical wrinkle filler immediate smoothing film-forming resin clear drying",
+     "adipogenesis stimulating topical composition skin volume wrinkles plant extract",
+     "method reducing wrinkle depth crow's feet nasolabial marionette lines topical application"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "US6630177B1",
+     "US20150010615A1"
+    ]
+   }
+  },
+  {
+   "pub": "US10933018B2",
+   "split": "dev",
+   "title": "Isotretinoin formulations and uses and methods thereof",
+   "priority_date": "2015-10-30",
+   "disclosure": {
+    "title": "Low- or no-ethanol topical isotretinoin formulation for targeted skin delivery in ichthyosis",
+    "problem": "Ichthyosis is a family of mostly inherited disorders causing thick, dry, scaly skin, and current care relies on emollients that work poorly in severe cases and keratolytic acids that sting, especially in children. Isotretinoin helps these patients but has only been given by mouth for this use, which brings serious side effects such as birth defects, raised blood lipids and intracranial pressure problems. Existing isotretinoin gels depend on relatively high ethanol content.",
+    "what_we_made": "We developed new topical isotretinoin formulations that deliver the drug into the skin while aiming for little or no systemic uptake. They use no ethanol, or a small amount relative to existing isotretinoin gels, while giving the drug improved thermodynamic activity. We also propose using these formulations to treat ichthyosis and other skin conditions.",
+    "how_it_works": "The vehicle is designed so that isotretinoin sits in a high thermodynamic activity state, which drives it into the skin layers where it is needed without relying on a lot of ethanol. Keeping delivery targeted to the skin is intended to avoid the systemic exposure that causes the side effects of oral therapy. The formulation is applied directly to affected skin.",
+    "results_or_examples": "The material available to us describes the formulation goals and intended treatment uses, but does not report specific test data or measured outcomes. We are proposing use in ichthyosis types such as ichthyosis vulgaris, lamellar ichthyosis and other congenital forms.",
+    "what_might_be_new": "A topical isotretinoin product that reaches high thermodynamic activity with little or no ethanol, compared with current higher-ethanol gels, may be new. Using a skin-targeted isotretinoin formulation specifically for ichthyosis, where only oral use has been described and no approved therapy exists for congenital forms, may also be new."
+   },
+   "gold": [
+    "US8486374B2",
+    "WO2010134047A2",
+    "WO2012053013A2",
+    "WO2015186039A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 475,
+   "keyword": {
+    "top10": [
+     "WO2013138744A1",
+     "KR20090027295A",
+     "US5223559A",
+     "US6740327B2",
+     "US20150359723A1",
+     "US4844902A",
+     "US20050163811A1",
+     "US20090280150A1",
+     "US20130045278A1",
+     "US20070104728A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   },
+   "agent": {
+    "top10": [
+     "WO1993010754A1",
+     "US20120259014A1",
+     "WO2013138744A1",
+     "EP0365519B1",
+     "WO2010134047A2",
+     "US20090053290A1",
+     "US8865694B2",
+     "US8486374B2",
+     "US6759396B1",
+     "WO2015186039A1"
+    ],
+    "hits": [
+     "US8486374B2",
+     "WO2010134047A2",
+     "WO2015186039A1"
+    ],
+    "recall": 0.75,
+    "passed": true,
+    "ranks": [
+     8,
+     5,
+     10
+    ],
+    "memo": {
+     "summary": "Topical isotretinoin formulation containing no ethanol or less ethanol than existing isotretinoin gels, with the vehicle designed to put isotretinoin in a high thermodynamic activity state (e.g., near/at saturation) for skin-targeted delivery with minimal systemic uptake. It is proposed for ichthyosis (vulgaris, lamellar, other congenital forms) and other skin conditions. No test data are reported. On the shortlist abstracts, the closest art covers supersaturated retinoid vehicles at very low retinoid levels (WO1993010754A1), topical retinoid/isotretinoin solutions and prodrugs (US20120259014A1, EP0365519B1, WO2010134047A2), and topical non-retinoid therapy for lamellar and other congenital ichthyoses (WO2013138744A1). None appears to combine low or no ethanol, high thermodynamic activity isotretinoin, and topical ichthyosis treatment.",
+     "features": [
+      {
+       "id": "F1",
+       "text": "Topical (skin-applied) formulation with isotretinoin (13-cis-retinoic acid) as the active."
+      },
+      {
+       "id": "F2",
+       "text": "Vehicle is ethanol-free or has a reduced ethanol content compared with existing isotretinoin gels."
+      },
+      {
+       "id": "F3",
+       "text": "Vehicle holds isotretinoin in a high thermodynamic activity state (e.g., near-saturated or supersaturated) to drive penetration into skin layers."
+      },
+      {
+       "id": "F4",
+       "text": "Skin-targeted delivery with little or no systemic absorption, to avoid oral-isotretinoin side effects (teratogenicity, hyperlipidaemia, intracranial hypertension)."
+      },
+      {
+       "id": "F5",
+       "text": "Method of treating ichthyosis (ichthyosis vulgaris, lamellar ichthyosis, other congenital ichthyoses), including in children, by applying the topical isotretinoin formulation to affected skin."
+      }
+     ],
+     "references": [
+      {
+       "pub": "WO1993010754A1",
+       "features_disclosed": [
+        "F3"
+       ],
+       "why": "Appears to disclose a retinoid vehicle formulated to deliver a supersaturated solution of the retinoid to the skin surface, i.e., the high thermodynamic activity concept. However, it is limited to very low retinoid levels (0.0001-0.004%) and the abstract does not say whether isotretinoin, ethanol content, or ichthyosis is covered. This is the most important document to obtain in full."
+      },
+      {
+       "pub": "US20120259014A1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose a topical solution of a retinoid (possibly including isotretinoin) and a preparation process. The abstract gives no solvent details, and the full text should be checked for ethanol levels and any thermodynamic activity teaching."
+      },
+      {
+       "pub": "WO2013138744A1",
+       "features_disclosed": [
+        "F5"
+       ],
+       "why": "Appears to disclose topical treatment of lamellar, epidermolytic and harlequin ichthyosis, but with fluocinonide plus N-acetylcysteine rather than isotretinoin. It is relevant to the indication only."
+      },
+      {
+       "pub": "EP0365519B1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose topical esters and amides (prodrugs) of 13-cis-retinoic acid for acne and skin diseases. This is a topical isotretinoin-derived route, but the abstract does not mention ethanol, thermodynamic activity, or ichthyosis specifically."
+      },
+      {
+       "pub": "WO2010134047A2",
+       "features_disclosed": [],
+       "why": "Appears to disclose pharmaceutical solutions of isotretinoin. The abstract does not state the route, which, given the same priority date as US20120259014A1, may be oral or topical. Solvent composition should be checked."
+      },
+      {
+       "pub": "US20090053290A1",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose a benzyl alcohol/lecithin organogel penetrant system for topical delivery of agents including retinoids. This is a possibly non-ethanolic route to enhanced penetration, but it is aimed at transdermal delivery, not skin-targeted isotretinoin."
+      },
+      {
+       "pub": "US8865694B2",
+       "features_disclosed": [
+        "F1"
+       ],
+       "why": "Appears to disclose topical retinoid plus salicylic acid formulations for skin conditions. Keratolytic combinations of this kind are relevant background for ichthyosis care, but no isotretinoin-specific vehicle features appear."
+      },
+      {
+       "pub": "US8486374B2",
+       "features_disclosed": [
+        "F2"
+       ],
+       "why": "Appears to disclose waterless PEG/propylene glycol carriers for active agents, without reliance on ethanol. This is general vehicle art that could be combined with the retinoid references in an obviousness argument."
+      },
+      {
+       "pub": "US6759396B1",
+       "features_disclosed": [],
+       "why": "Appears to disclose topical retinoid combinations for hyperproliferative skin disorders such as psoriasis. This is background only for the keratinization-disorder indication."
+      },
+      {
+       "pub": "WO2015186039A1",
+       "features_disclosed": [],
+       "why": "Appears to disclose oral reduced-dose isotretinoin. It confirms the oral route that the disclosure seeks to replace and is background only."
+      }
+     ],
+     "likely_new": [
+      "F2",
+      "F4"
+     ],
+     "recommendation": "narrow_scope",
+     "rationale": "The broad concept of topical isotretinoin appears known (EP0365519B1, US20120259014A1). Supersaturated, high-thermodynamic-activity retinoid vehicles also appear known (WO1993010754A1). Topical treatment of congenital ichthyoses appears known with other actives (WO2013138744A1). Claims should therefore focus on the specific combination: an isotretinoin vehicle that is ethanol-free or below a defined ethanol ceiling and achieves a defined degree of saturation, with low systemic exposure, used for ichthyosis. No shortlisted abstract appears to disclose that combination. Two weaknesses remain. First, there are no data on ethanol levels, solvent system, degree of saturation, skin penetration or systemic exposure, so support and inventive step are weak. Second, the full text of WO1993010754A1 and of the isotretinoin solution families may cover isotretinoin with low ethanol. Retinoids used topically for ichthyosis are also likely in the non-patent literature not searched here.",
+     "questions_for_inventor": [
+      "What exact solvents and excipients make up the vehicle, and what is the ethanol content (w/w) in each embodiment compared with the reference isotretinoin gel?",
+      "How is high thermodynamic activity achieved and measured (e.g., percent saturation, supersaturation with anti-nucleant polymers, volatile/non-volatile solvent ratio), and what range of degree of saturation do you target?",
+      "What isotretinoin concentration range is used, and how does it compare with marketed topical isotretinoin gels?",
+      "Do you have, or can you generate, data such as in vitro skin permeation (epidermis/dermis versus receptor fluid), stability (isomerisation, oxidation), irritation/stinging, or plasma levels showing low systemic exposure?",
+      "Are the formulations gels, creams, ointments, solutions or foams, and do they include stabilisers, antioxidants or penetration modifiers that are essential to performance?",
+      "Has topical isotretinoin, or any other topical retinoid such as tazarotene or tretinoin, been used or published for ichthyosis by you or others, including in case reports, conference abstracts, or prior public disclosure of this work?",
+      "Are there pediatric-specific features, such as no stinging or a dosing/area limit, and dosing regimens you want covered for specific ichthyosis subtypes?",
+      "Which other skin conditions beyond ichthyosis do you intend to cover, and do they need different formulation parameters?"
+     ]
+    },
+    "queries": [
+     "topical isotretinoin 13-cis-retinoic acid formulation low ethanol or ethanol-free",
+     "isotretinoin ichthyosis topical treatment lamellar ichthyosis congenital ichthyosis vulgaris",
+     "retinoid composition high thermodynamic activity supersaturated skin penetration enhancer",
+     "isotretinoin cream gel solvent system propylene glycol diethylene glycol monoethyl ether dermal delivery",
+     "topical retinoid reduced systemic absorption targeted epidermal delivery keratinization disorder",
+     "treatment of hyperkeratosis scaling disorders of cornification topical retinoic acid composition"
+    ],
+    "shortlist_size": 60,
+    "shortlist_has": [
+     "US8486374B2",
+     "WO2010134047A2",
+     "WO2015186039A1"
+    ]
+   }
+  },
+  {
+   "pub": "US11083683B2",
+   "split": "test",
+   "title": "Topical composition",
+   "priority_date": "2016-10-28",
+   "disclosure": {
+    "title": "Topical skin product combining a retinoid with alfalfa extract",
+    "problem": "People want topical products that keep well in storage, spread easily, and actually help with a range of skin concerns. Retinoids are widely used for skin benefits, but we were looking for a way to get more out of them in an everyday cosmetic format.",
+    "what_we_made": "We made a topical composition, such as a cosmetic, that pairs at least one retinoid (for example retinol) with a plant extract, specifically an alfalfa extract, in a dermatologically acceptable carrier. It is intended for application to skin and can also be used on hair, nails and other keratin-containing tissue.",
+    "how_it_works": "The retinoid and alfalfa extract are combined in a carrier suitable for spreading on the skin surface. We looked at how the ingredients influence retinoid signaling in skin cells by tracking expression of CRABPII, a retinoic-acid-related gene that serves as a marker of retinoid activity. The idea is that the plant extract works alongside the retinoid in this pathway.",
+    "results_or_examples": "We treated normal human fibroblasts with the ingredients for 24 hours and measured CRABPII gene expression by real-time RT-PCR, comparing treated cells to untreated cells. The comparison is summarized in a table of expression results; no specific values are given here.",
+    "what_might_be_new": "The potentially new aspect is pairing a retinoid such as retinol specifically with alfalfa extract in a topical product. Using CRABPII expression in fibroblasts as a readout for the combination may also support its novelty and usefulness."
+   },
+   "gold": [
+    "US20080139507A1",
+    "US20080279885A1",
+    "US7968129B2",
+    "US20140271509A1",
+    "US20170100323A1",
+    "US20180110721A1",
+    "US20180235232A1",
+    "US20180318165A1"
+   ],
+   "gold_excluded": [
+    "US20180126136A1",
+    "US20180263894A1"
+   ],
+   "eligible_pool": 482,
+   "keyword": {
+    "top10": [
+     "US20140302106A1",
+     "WO2013087311A2",
+     "US20020155074A1",
+     "US6524599B2",
+     "US6759396B1",
+     "US20020037827A1",
+     "US20110111063A1",
+     "US20040086473A1",
+     "US7682623B2",
+     "US20150290120A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US11285092B2",
+   "split": "test",
+   "title": "Cosmetic base compositions and associated cosmetic compositions",
+   "priority_date": "2018-08-08",
+   "disclosure": {
+    "title": "Skin-mimicking phospholipid concentrate base for emulsifier-light creams and lotions",
+    "problem": "Conventional creams and lotions rely on chemical emulsifiers to hold oil and water together, and these emulsifiers can disturb or strip the skin's natural protective barrier. We wanted a base that resembles the skin's own lipid structure, so that it preserves that barrier while also serving as a better carrier for delivering actives into the skin.",
+    "what_we_made": "We made a concentrate base built from roughly 20-25% by weight of a phospholipid (such as hydrogenated phosphatidylcholine), roughly 10-40% of a lipid blend, and roughly 4-5% of a hydrophilic ingredient such as pentylene glycol, with water making up the rest. We then use this concentrate at about 1% to 15% by weight inside finished creams and lotions, including a sunscreen version.",
+    "how_it_works": "The phospholipid and lipid portion (for example medium-chain triglycerides, phytosterols, ceramide 3, and plant oils or butters such as avocado, sunflower, macadamia, musk rose, or shea) is meant to mirror the natural skin lipid matrix instead of relying on harsh emulsifiers. Optional fatty acids (Omega-3, 6, 7, 9), vitamins, minerals, tretinoin, tannins, and flavonoids can be added to the concentrate. Finished products may also contain about 5-7% fatty or polyol alcohols (glycerin, cetearyl or cetyl alcohol), small amounts of polymers, peptides, preservatives and extracts, or about 25% titanium dioxide and/or zinc oxide for sun protection.",
+    "results_or_examples": "We compared a 4.5% retinol formulation made with our base against one made without it, using FTIR spectroscopy. We also used ATR-FTIR to look at how retinol was distributed in treated human skin samples. We have not summarized specific numerical outcomes here.",
+    "what_might_be_new": "What may be new is a concentrated, skin-mimetic phospholipid/lipid/pentylene glycol base in these specific proportions, designed to be dosed at low levels into finished creams and lotions to cut back on conventional emulsifiers. Using this base to improve how actives such as retinol penetrate the skin may also be new."
+   },
+   "gold": [
+    "US20050124705A1",
+    "US7968129B2",
+    "US20110027327A1",
+    "US20150359723A1",
+    "US20150196482A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 490,
+   "keyword": {
+    "top10": [
+     "US20110044920A1",
+     "US4509949A",
+     "US20040022818A1",
+     "US20070141012A1",
+     "US20100266647A1",
+     "US20140302106A1",
+     "WO2013087311A2",
+     "WO2013088046A2",
+     "US20140341823A1",
+     "US3755560A"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US12076305B2",
+   "split": "test",
+   "title": "Compositions comprising a conjugate of quinic acid with caffeic acid, cosmetic and therapeutic uses",
+   "priority_date": "2013-09-30",
+   "disclosure": {
+    "title": "Caffeoylquinic acid conjugates for addressing senescence- and inflammation-related tissue stress",
+    "problem": "Cells, tissues and organs age through senescence, which can be natural or sped up by disease, transplantation, UV and other radiation, or heat injury such as burns. This shows up as telomere shortening, DNA breaks, raised p16 and p21, and increased MMP-9, which can break down the extracellular matrix. Inflammation adds to the stress, because cytokines such as TNF-alpha and IL-1beta induce MMPs, and MMPs in turn help produce more inflammatory cytokines.",
+    "what_we_made": "We propose a composition built around a conjugate of quinic acid with one or more caffeic acid units, and its derivatives, isomers or salts. It is intended for cosmetic and therapeutic use to prevent, lessen or treat conditions involving senescence or inflammatory stress. Examples include skin aging signs such as wrinkles and pigmented or non-pigmented lesions, accelerated aging of organs like the kidney, and transplanted material.",
+    "how_it_works": "Our rationale centers on the pathways that drive senescence and inflammatory damage. These include the sirtuin deacetylases, which depend on NAD+ and help limit DNA damage and genomic instability, and the matrix metalloproteinases, especially MMP-9, which degrade connective tissue when overexpressed. We expect the caffeoylquinic conjugate to act on these senescence and inflammation markers, although the mechanistic detail available to us at this stage is limited.",
+    "results_or_examples": "We do not yet have test results or worked examples to report here. The markers we consider relevant for evaluation are telomere length, DNA breaks, p16 and p21 levels, sirtuin activity, MMP-9, and the cytokines TNF-alpha and IL-1beta.",
+    "what_might_be_new": "The possibly new aspect is using quinic acid\u2013caffeic acid conjugates specifically against senescence-related and inflammation-driven cell, tissue or organ stress. This covers skin damaged by radiation or heat, diseased organs, and transplanted tissue, rather than simply using these compounds as general antioxidants."
+   },
+   "gold": [
+    "WO2001012178A1",
+    "KR100846125B1",
+    "US9486400B2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 458,
+   "keyword": {
+    "top10": [
+     "US20110217753A1",
+     "US20040175439A1",
+     "US20090068291A1",
+     "US20040029945A1",
+     "US5561158A",
+     "US5648395A",
+     "US20030017130A1",
+     "US20090263516A1",
+     "WO2010067327A1",
+     "CN102266318A"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US12214009B2",
+   "split": "test",
+   "title": "Compositions and methods for improving bruising and rejuvenating skin",
+   "priority_date": "2019-05-08",
+   "disclosure": {
+    "title": "Liposomal peptide topical for faster resolution of injection-related bruising and skin renewal",
+    "problem": "Bruises from injections, such as filler treatments, can leave visible discoloration for several days while macrophages slowly clear hemoglobin breakdown pigments. Topical actives need to penetrate the skin to work, but common penetration boosters like alcohols can be harsh on the skin barrier.",
+    "what_we_made": "We made a topical composition for use after filler injection in which some ingredients are carried inside liposomes, combined with a tripeptide-1 and a hexapeptide-12. Optional additions include hexapeptide-11, acetyl hexapeptide-38, acetyl tetrapeptide-2, phosphatidylserine, lactoferrin, Ledum palustre extract, dill extract and hydroxymethoxyphenyl decanone.",
+    "how_it_works": "The liposomes are meant to deliver actives into the skin more gently and improve their bioavailability, and the actives are chosen to support macrophage function so bruise pigments clear faster. The same blend is also intended to promote collagen, elastin and native hyaluronic acid production, support adipogenesis and calm inflammation. Example levels include about 1-10 ppm for the tripeptide-1 (palmitoyl or myristoyl) and hexapeptide-12 (palmitoyl or myristoyl), 50-150 ppm for encapsulated hexapeptide-11, and roughly 0.005-0.1 wt% each for phosphatidylserine and encapsulated lactoferrin.",
+    "results_or_examples": "We designed the composition to improve the healing and appearance of bruises after filler injection. Example ranges are set for the botanical and other actives, such as about 0.1-2.5 wt% Ledum palustre extract and about 0.01-2.5 wt% dill extract. No measured outcome data are given here.",
+    "what_might_be_new": "The new feature may be the specific pairing of liposome-encapsulated actives (hexapeptide-11, acetyl hexapeptide-38, lactoferrin) with free tripeptide-1 and hexapeptide-12 at ppm levels, aimed at bruise resolution after injection by supporting macrophages. Combining post-procedure bruise care with collagen, elastin, hyaluronic acid and fat-supporting effects in one alcohol-free liposomal topical may also be distinctive."
+   },
+   "gold": [
+    "US9265792B2",
+    "US9248160B1",
+    "US20170224760A1",
+    "US10493011B2",
+    "US11052032B2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 490,
+   "keyword": {
+    "top10": [
+     "US20120288478A1",
+     "US11103455B2",
+     "US9833404B2",
+     "US20110229538A1",
+     "US20110158922A1",
+     "WO2010071132A1",
+     "US20120164087A1",
+     "US5997890A",
+     "CN108158910A",
+     "US9248160B1"
+    ],
+    "hits": [
+     "US9248160B1"
+    ],
+    "recall": 0.2,
+    "passed": false,
+    "ranks": [
+     10
+    ]
+   }
+  },
+  {
+   "pub": "US9333230B2",
+   "split": "test",
+   "title": "Cosmetic compositions",
+   "priority_date": "2013-03-14",
+   "disclosure": {
+    "title": "Topical anti-itch skin care blend combining coneflower and milk thistle extracts with glycerin and a ceramide-like lipid mixture",
+    "problem": "Itchy skin drives scratching, which can cause redness, spread existing dry-skin conditions such as eczema or dermatitis, and leave skin looking poor. Dry skin is a common trigger because it activates itch-sensing nerve fibers near the skin surface. Existing anti-itch products tend to calm the itch without also addressing the dryness behind it.",
+    "what_we_made": "We developed a topical skin care composition that pairs an Echinacea purpurea extract and a Silybum marianum extract with glycerin and a lipid blend of cetylhydroxyproline palmitamide, stearic acid and rapeseed sterols, all in a skin-acceptable vehicle. The aim is one product that both relieves itching and treats the dry skin that causes it. We also cover using it on itchy, dry or reddened skin.",
+    "how_it_works": "We believe the combination works on itch signaling by activating the CB2 cannabinoid receptor and/or inhibiting fatty acid amide hydrolase in skin, while the glycerin and lipid mixture address moisture loss. The plant extracts can be water, alcohol, water-alcohol or oil based; in preferred forms both are aqueous, with whole-plant echinacea and milk thistle fruit. Each of the four ingredients can range from about 0.0001% to 10% by weight, and the base can include usual extras such as moisturizers, UV filters, antioxidants, emulsifiers, thickeners, silicones, essential oils, preservatives or drug actives.",
+    "results_or_examples": "We propose the composition for itchy skin and for dry-skin conditions such as seborrhoeic dermatitis, atopic eczema, contact dermatitis and xerotic eczema, along with flaky, scaly or cracked skin. Our description points to CB2 receptor activation and fatty acid amide hydrolase inhibition as activities of interest, but no measured data are reported here.",
+    "what_might_be_new": "The likely novelty is this specific four-part blend giving a dual effect, relieving itch while also treating underlying dryness in one product. Linking the blend to CB2 activation and fatty acid amide hydrolase inhibition in skin may also be distinctive, as may the preferred aqueous extracts from specific plant parts."
+   },
+   "gold": [
+    "US20020009508A1",
+    "US20040175439A1",
+    "US20110217753A1",
+    "US20090068291A1",
+    "US20060228426A1",
+    "US20100323041A1",
+    "US20090263516A1",
+    "US20060070189A1",
+    "US20060280713A1",
+    "US20080138446A1",
+    "US20090004302A1",
+    "US20100143398A1",
+    "US20100323042A1",
+    "US8535738B2",
+    "US20120270291A1",
+    "US20120148636A1",
+    "US20110044920A1",
+    "US20120141575A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 450,
+   "keyword": {
+    "top10": [
+     "US20020155074A1",
+     "US6524599B2",
+     "US20110044920A1",
+     "KR20090027295A",
+     "US9167813B2",
+     "US20050084510A1",
+     "US9072667B2",
+     "WO1993010754A1",
+     "US20120189684A1",
+     "WO2011007183A2"
+    ],
+    "hits": [
+     "US20110044920A1"
+    ],
+    "recall": 0.05555555555555555,
+    "passed": false,
+    "ranks": [
+     3
+    ]
+   }
+  },
+  {
+   "pub": "US9446265B2",
+   "split": "test",
+   "title": "Cosmetic composition",
+   "priority_date": "2014-01-14",
+   "disclosure": {
+    "title": "Starch-loaded oil-in-water finisher layer that improves the look and feel of an underlying skin care product",
+    "problem": "Skin care products often carry high levels of humectants such as glycerin, which benefit skin health but leave it feeling sticky and heavy and looking shiny or greasy. Adding enough powder to the same product to counter this can make it hard to spread, visibly white or flaky, and may still not remove tackiness. Opacifying particles can also turn the product into a makeup-like formula that makes wrinkles, pores and bumpy texture more visible.",
+    "what_we_made": "We made a separate finisher composition that goes on as a top layer over a conventional skin care product to improve how the treated skin looks and feels. The finisher is an oil-in-water emulsion carrying a high load of roughly spherical starch particles, and it is intended to use little or no pigment or colorant.",
+    "how_it_works": "The finisher contains about 10 to 25 wt% starch particles that are substantially spherical and average about 5 to 30 microns in size. The oil phase includes a non-volatile oil, balanced against the starch so that the oil-to-starch weight ratio falls between about 1:10 and 3:2. The water phase makes up about 20 to 85 wt% water. We believe the starch spheres diffusely reflect light and reduce tack from the base layer, while the controlled amount of oil keeps the high powder load spreadable and helps prevent whitening and flaking.",
+    "results_or_examples": "The material we have describes the finisher's intended benefits, applied over humectant-rich base layers, as improved look and feel. It does not include test data or numerical results, so we are not reporting any measured outcomes here.",
+    "what_might_be_new": "Possible new aspects are delivering feel and appearance correction as a separate overlying emulsion layer instead of adding powders to the base product. Another is the specific combination of a high level of spherical starch particles in a defined size range with a non-volatile oil held within a set ratio to the starch. A further aspect is achieving these benefits in a largely pigment-free finisher that avoids a makeup-like effect."
+   },
+   "gold": [
+    "US5223559A",
+    "US6780422B2",
+    "US20100266651A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 462,
+   "keyword": {
+    "top10": [
+     "US20100203096A1",
+     "WO2013088046A2",
+     "US20110027327A1",
+     "US20080181956A1",
+     "US20140341823A1",
+     "US20050220860A1",
+     "US5011681A",
+     "KR20030071893A",
+     "JP2003300831A",
+     "US20020193513A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9463155B2",
+   "split": "test",
+   "title": "Cosmetic compositions and uses thereof",
+   "priority_date": "2013-03-15",
+   "disclosure": {
+    "title": "Topical botanical and acid blend for reducing visible cellulite and smoothing skin texture",
+    "problem": "Most women develop subcutaneous fat deposits that push up into the skin and give it a dimpled, bumpy or orange-peel look. Many cellulite treatments are on the market, but there is little solid evidence that they work, so we wanted a more effective topical option.",
+    "what_we_made": "We developed a topical skin care composition that combines blackberry (Rubus fruticosus) extract, argan kernel oil, Coleus barbatus extract, glycolic acid, and a mix of caffeine, escin and seaweed extract, preferably Ascophyllum nodosum. It is applied directly to areas of skin showing cellulite or rough texture. We also describe a method of use built around this application.",
+    "how_it_works": "We believe the ingredients act together on several targets at once. They promote fat breakdown and triglyceride release in fat cells, slow fat cell maturation, and shrink larger fat cells, roughly 40 to 160 micrometers across. The glycolic acid and other components speed up skin renewal and may thicken the epidermis, improving firmness and elasticity. The blackberry extract may be a water-ethanol extract and the seaweed a water-alcohol extract, and the Coleus extract can be aqueous, alcoholic, hydro-alcoholic or oil-based.",
+    "results_or_examples": "We looked at how the composition affects fat cell lipolysis and triglyceride release, fat cell size, fat cell maturation, epidermal thickness and skin renewal. We also looked at visible outcomes: dimple depth, the height difference between peaks and valleys in dimpled skin, and overall smoothness. The information we have describes these as intended or possible effects, so we give no specific measured values here.",
+    "what_might_be_new": "What may be new is this specific five-part combination of blackberry extract, argan oil, Coleus barbatus extract, glycolic acid and a caffeine/escin/seaweed mix. We describe this combination as working synergistically against cellulite and rough texture. Using it to address both the fat layer beneath the skin and the renewal of the skin surface may also be distinctive."
+   },
+   "gold": [
+    "US20080193399A1",
+    "US20110158922A1",
+    "US20090280150A1",
+    "US20110111063A1",
+    "US20130017239A1",
+    "US20130216596A1",
+    "US20120288478A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 450,
+   "keyword": {
+    "top10": [
+     "WO2010067327A1",
+     "US5871791A",
+     "US4826828A",
+     "KR20090027295A",
+     "WO2001017498A1",
+     "US20110229538A1",
+     "US5721275A",
+     "WO2003006009A1",
+     "FR2490492A1",
+     "US20070166405A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9468597B1",
+   "split": "test",
+   "title": "Stabilized L-ascorbic acid skin serum",
+   "priority_date": "2013-03-16",
+   "disclosure": {
+    "title": "Water-based night serum with pH-stabilized vitamin C, a vitamin A ester and botanical antioxidants",
+    "problem": "L-ascorbic acid works best on skin when dissolved in water, but in water it oxidizes quickly, turns brown and loses potency, which shortens shelf life and makes products unattractive. Non-aqueous carriers bring their own problems, including poor mixing, weak release and absorption, and a messy residue, while microencapsulation adds cost and complexity. Retinoids are also prone to oxidation and are inactivated by sunlight.",
+    "what_we_made": "We made an aqueous topical serum containing about 10% to 18% by weight L(+)-ascorbic acid and 0.2% retinyl propionate. It also contains a small amount, roughly 0.005% to 0.5%, of a botanical mixture drawn from glabridin, silibinin and thyme. The serum is held at a pH of about 3.4 to 3.8.",
+    "how_it_works": "We keep the serum in a narrow acidic pH window so the ascorbic acid stays stable and active while dissolved in water, without needing encapsulation or an oil base. Retinyl propionate supplies a vitamin A derivative, and the botanical extracts add antioxidant and skin-protective support. Because both vitamins are sensitive to UV light, the serum is meant to be applied at night so it can absorb before sunlight degrades the actives.",
+    "results_or_examples": "We aimed for a serum that keeps much of its potency over long storage, without browning, in a water-based format. No stability or efficacy data are recorded here, so we do not report measured results.",
+    "what_might_be_new": "What may be new is pairing a high level of free L-ascorbic acid in a simple water-based serum with a specific pH window of 3.4 to 3.8, a fixed low level of retinyl propionate and a low-dose blend of glabridin, silibinin and thyme. Positioning this combination as a night-use product to protect the light-sensitive actives may also be distinctive."
+   },
+   "gold": [
+    "US5648395A",
+    "KR20090027295A",
+    "WO2010030636A1"
+   ],
+   "gold_excluded": [
+    "US20140315995A1"
+   ],
+   "eligible_pool": 451,
+   "keyword": {
+    "top10": [
+     "US20110229538A1",
+     "JPS58121207A",
+     "JP2005206573A",
+     "JPS6468745A",
+     "KR20030071893A",
+     "WO2001085138A2",
+     "JPS63208508A",
+     "KR20090027295A",
+     "US5648091A",
+     "JPS58130337A"
+    ],
+    "hits": [
+     "KR20090027295A"
+    ],
+    "recall": 0.3333333333333333,
+    "passed": false,
+    "ranks": [
+     8
+    ]
+   }
+  },
+  {
+   "pub": "US9474699B2",
+   "split": "test",
+   "title": "Compostions and methods for enhancing the topical application of a basic benefit agent",
+   "priority_date": "2014-03-31",
+   "disclosure": {
+    "title": "Water-free powder-to-liquid particles carrying a basic active with an acidic solubilizer",
+    "problem": "Powders that turn to liquid on rubbing are usually built around a water core, which is a poor fit for actives that degrade in water, such as plant extracts that oxidize or hydrolyze. Water-filled particles also tend to collapse, leak or lose water by evaporation during storage. We also wanted a simpler, lower-cost way to improve delivery of actives into skin than existing micelle-based systems.",
+    "what_we_made": "We made a free-flowing powder of core/shell particles averaging under 1000 microns. Each particle has a liquid core that is essentially water-free. The core holds a polar liquid with a surface polarity of at least 24%, a basic active ingredient, and about 0.1% to 20% by weight of an acidic agent that is there only to help dissolve the active. Each core is coated with a shell of hydrophobic particles.",
+    "how_it_works": "The hydrophobic particles wrap around fine droplets of the polar liquid and keep them from merging, so the material stays a dry powder. When it is rubbed or sheared on skin, the shells break and the particles quickly turn into a liquid or cream-like product that delivers the active. The acidic agent raises how much of the basic active dissolves in the water-free polar core.",
+    "results_or_examples": "We describe particles that stay stable in dry form and turn liquid or creamy quickly under shear. They can be blended into personal care products along with ingredients that are unstable in water. The powder is meant for topical use on humans or animals. We report no specific numerical results here.",
+    "what_might_be_new": "What may be new is pairing a basic active with a non-active acidic solubilizer inside a water-free polar core of a small powder-to-liquid particle. Known designs are mostly water-based, or they use glycerol cores at larger particle sizes without this acid-base solubilizing approach. This could offer a stable, low-cost route to topical delivery of basic actives."
+   },
+   "gold": [
+    "US20030170191A1",
+    "US20030017202A1",
+    "US20050163811A1",
+    "US8647653B2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 464,
+   "keyword": {
+    "top10": [
+     "WO2014099946A1",
+     "WO2001085138A2",
+     "EP1386599A1",
+     "WO2011076518A1",
+     "JP2000309505A",
+     "US8647653B2",
+     "US20080038302A1",
+     "US8039020B2",
+     "US20050220860A1",
+     "US20090047225A1"
+    ],
+    "hits": [
+     "US8647653B2"
+    ],
+    "recall": 0.25,
+    "passed": false,
+    "ranks": [
+     6
+    ]
+   }
+  },
+  {
+   "pub": "US9511010B2",
+   "split": "test",
+   "title": "Compounds useful in the treatment and/or care of the skin, hair and/or mucous membranes and their cosmetic or pharmaceutical compositions",
+   "priority_date": "2012-12-05",
+   "disclosure": {
+    "title": "Short peptide compounds that speed up DNA protection and repair in skin, hair and mucous membranes",
+    "problem": "Natural aging plus environmental stresses such as UV light and pollution raise reactive oxygen species in skin cells, which destabilizes DNA and disrupts normal cell function. This drives skin aging and photoaging and increases cancer risk. Cells respond either by repairing moderate DNA damage or by triggering controlled cell death when damage is severe, and we wanted a way to support these protective responses topically.",
+    "what_we_made": "We made a family of compounds built around a six-amino-acid core. Optional extra residues and end groups can be attached on either side of the core, and we include stereoisomers, mixtures and cosmetically or pharmaceutically acceptable salts. We also made cosmetic and pharmaceutical compositions containing these compounds for treating or caring for skin, hair and mucous membranes.",
+    "how_it_works": "The compounds are meant to speed up the cell's own DNA protection and repair process. A likely route is the FOXO family of transcription factors, especially FOXO3a. FOXO3a switches on genes for DNA repair (such as GADD45 and DDB1), cell cycle control, antioxidant defense (such as MnSOD and catalase) and apoptosis. Supporting this pathway should help moderately damaged cells repair their DNA and lead heavily damaged cells into controlled death rather than uncontrolled necrosis.",
+    "results_or_examples": "We do not yet have experimental data to report here. The intended uses are in medicine and in skin, hair and mucosa care, mainly against aging and photoaging and other conditions caused by DNA damage from environmental factors.",
+    "what_might_be_new": "The likely novelty is the specific six-residue peptide framework with its optional flanking groups, and the use of these compounds to accelerate DNA repair. A further possible point is that they may act through the FOXO3a-controlled protection pathway. Their use in topical cosmetic and pharmaceutical products against environmentally caused DNA damage and photoaging may also be new."
+   },
+   "gold": [
+    "WO2004101607A2",
+    "US20060198800A1",
+    "US20090104177A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 446,
+   "keyword": {
+    "top10": [
+     "US20140120141A1",
+     "US20100285080A1",
+     "US7758878B2",
+     "USRE41339E1",
+     "US20110158922A1",
+     "US6740327B2",
+     "US5561158A",
+     "KR20090027295A",
+     "US20040115766A1",
+     "US20040142950A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9526690B2",
+   "split": "test",
+   "title": "Depigmenting cosmetic composition and its preparation process",
+   "priority_date": "2012-04-02",
+   "disclosure": {
+    "title": "Four-active depigmenting cosmetic for reducing skin hyperpigmentation, and how we make it",
+    "problem": "Excess melanin production, triggered by sun exposure, aging, hormones or inflammation, leaves dark spots such as melasma, freckles, post-inflammatory marks and solar lentigines. Hydroquinone has long been the standard treatment and works by blocking tyrosinase. We wanted a cosmetic lightening product that acts on melanin formation without depending on that single conventional agent.",
+    "what_we_made": "We made a depigmenting cosmetic composition built around four whitening actives used together: undecylenoyl phenylalanine, alpha-arbutin, kojic acid and Brassica napus (rapeseed) extract. We also defined a process for preparing this composition.",
+    "how_it_works": "Skin color depends on how active tyrosinase is in melanocytes, which melanin types are formed, and how melanin is passed into the surrounding keratinocytes. Our idea is to bring several whitening actives into one product so that more than one part of this pigment pathway is addressed, with the tyrosinase-driven first step as a central target. The composition is meant to be applied to darkened skin areas to lighten them.",
+    "results_or_examples": "The material available to us here covers the background on melanin formation and the makeup of the four-active composition. It does not include test data, so we are not reporting any measured lightening, safety or stability results.",
+    "what_might_be_new": "The likely new element is putting these four specific whitening actives (undecylenoyl phenylalanine, alpha-arbutin, kojic acid and Brassica napus extract) together in a single cosmetic product as an alternative to hydroquinone. The way we prepare this combined formula may also be new."
+   },
+   "gold": [
+    "JPH08325130A",
+    "US20050118119A1",
+    "KR20030071893A",
+    "US20090263340A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 430,
+   "keyword": {
+    "top10": [
+     "JPH08325130A",
+     "KR20030071893A",
+     "US20050084510A1",
+     "US6159480A",
+     "JPS56128735A",
+     "DE102004039631A1",
+     "US20090093063A1",
+     "US20040208902A1",
+     "JP2003300831A",
+     "US20100278761A1"
+    ],
+    "hits": [
+     "JPH08325130A",
+     "KR20030071893A"
+    ],
+    "recall": 0.5,
+    "passed": true,
+    "ranks": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "pub": "US9597274B2",
+   "split": "test",
+   "title": "Peptides and their use in the treatment of skin",
+   "priority_date": "2015-06-17",
+   "disclosure": {
+    "title": "Short GDF-11-derived peptides for topical anti-aging skin care",
+    "problem": "Growth factors help maintain healthy tissue, and blood-borne GDF-11 has been linked to reversing several aging traits in mice, which makes it attractive for skin care. However, putting full-length growth factor proteins into topical products is difficult because of delivery problems and the risk of unwanted activity. We need smaller, deliverable actives that keep useful biology for aging skin.",
+    "what_we_made": "We designed a large library of short peptides, roughly 3 to 11 amino acids long, taken as consecutive stretches of the human GDF-11 sequence, including cyclic versions and other derivatives. We also made topical compositions that carry one or more of these peptides in a skin-acceptable base. These are intended for skin, lips, nails and hair, with skin as the main target.",
+    "how_it_works": "The peptides are cut from the full GDF-11 sequence, with particular attention to fragments resembling regions of the protein thought to be functionally important. We expect some of them to raise collagen and/or hyaluronic acid production in skin cells, which should improve the look of aging skin. The peptide is used at about 0.000001% to 10% by weight of the product, more typically around 0.0001% to 1%.",
+    "results_or_examples": "We do not have test data to report here. The intended benefits we plan to evaluate include fewer visible wrinkles and fine lines, firmer and tighter skin, thicker skin where it has thinned, more even tone, and less hyperpigmentation, along with possible use for other skin disorders.",
+    "what_might_be_new": "Using short fragments of GDF-11, rather than the whole protein, as topical skin actives may be new, as may the systematic set of 3- to 11-residue fragments and cyclic forms. Applying a growth factor with reported anti-aging effects in mice to cosmetic skin, hair and nail care at low use levels could also be a novel direction."
+   },
+   "gold": [
+    "WO1998006844A1",
+    "US7737119B2",
+    "US9056889B2"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 472,
+   "keyword": {
+    "top10": [
+     "US20110268812A1",
+     "USRE41339E1",
+     "US5561158A",
+     "US20090263402A1",
+     "WO2011125039A2",
+     "US20020037827A1",
+     "US20090280140A1",
+     "US4826828A",
+     "US8022038B2",
+     "WO2010071132A1"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9642793B2",
+   "split": "test",
+   "title": "Topical skin compositions for treating wrinkles",
+   "priority_date": "2013-08-15",
+   "disclosure": {
+    "title": "Fast-acting topical wrinkle treatment combining ornithine, retinol, guggul resin and hyaluronic acid",
+    "problem": "Current ways of dealing with wrinkles either just cover them up, which leaves the cause untouched, or rely on nerve-blocking injectables that carry side effects such as fatigue, swallowing difficulty and local pain. Creams that claim to hydrate or boost collagen have generally given disappointing results. We wanted a single topical product that visibly smooths wrinkles right away and also works on the reasons wrinkles form.",
+    "what_we_made": "We made a topical skin composition containing ornithine, retinol, Commiphora mukul (guggul) resin or an extract of it, and hyaluronic acid or a salt such as sodium hyaluronate, in a skin-acceptable carrier. The retinol and the resin can each be encapsulated separately or share the same capsule. The product can take the form of various emulsions, including oil-in-water, silicone-in-water, water-in-oil and water-in-silicone.",
+    "how_it_works": "We believe the guggul resin fills in wrinkle creases while hyaluronic acid draws water into the wrinkle, and together they give the immediate smoothing effect. Over time, retinol and ornithine act on the underlying causes of wrinkle formation. We also found that the guggul resin promotes adipogenesis (fat cell formation) in skin, which adds to the longer-term benefit when combined with retinol and ornithine.",
+    "results_or_examples": "We observed that applying the composition reduced how visible wrinkles were within seconds, within 180 seconds and in preferred cases within 120 or 60 seconds, while also stimulating adipogenesis in the skin. The composition is described as working across all six facial wrinkle zones, from forehead creases to marionette lines. It can be formulated to dry to a clear, invisible finish that does not flake or ball up when foundation, sunscreen or moisturizer is layered on top.",
+    "what_might_be_new": "The specific four-ingredient combination may be new, as may the fact that one product provides both instant wrinkle filling and longer-term treatment. Our finding that guggul resin has adipogenic activity in skin, and its use with retinol and ornithine for that purpose, may also be novel. Encapsulating retinol and the resin, either separately or together, may be a further distinguishing feature."
+   },
+   "gold": [
+    "US4826828A",
+    "US7414021B2",
+    "US20080275139A1",
+    "US20100129305A1",
+    "US20150010615A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 455,
+   "keyword": {
+    "top10": [
+     "KR20090027295A",
+     "US20050163811A1",
+     "US4826828A",
+     "US20050214328A1",
+     "KR100846125B1",
+     "US20110111063A1",
+     "US6630177B1",
+     "WO2013138744A1",
+     "FR2490492A1",
+     "US7414021B2"
+    ],
+    "hits": [
+     "US4826828A",
+     "US7414021B2"
+    ],
+    "recall": 0.4,
+    "passed": false,
+    "ranks": [
+     3,
+     10
+    ]
+   }
+  },
+  {
+   "pub": "US9725483B2",
+   "split": "test",
+   "title": "Compounds for the treatment and/or care of the skin and/or mucous membranes and their use in cosmetic or pharmaceutical compositions",
+   "priority_date": "2012-04-16",
+   "disclosure": {
+    "title": "Synthetic hexapeptide-based compounds for calming, evening and firming skin and mucous membranes",
+    "problem": "Aging and repeated UV exposure make skin uneven in tone, red, less firm and wrinkled, and some people develop conditions with persistent redness such as rosacea, which involves itching, flushing, visible vessels, pain and inflammation. Antibiotic treatments for rosacea give only partial relief, and the underlying cause is unclear, with kallikrein-driven bradykinin release suspected of promoting vasodilation and inflammation. We need new actives that improve skin appearance, even out color, reduce wrinkles and improve firmness.",
+    "what_we_made": "We designed a family of synthetic compounds built around a core of six amino acids, optionally extended at either end by additional residues and capped with terminal groups, along with their stereoisomers, mixtures and acceptable salts. We also prepared ways to make them and cosmetic or pharmaceutical compositions containing them for use on skin and mucous membranes.",
+    "how_it_works": "The compounds are intended to act by reducing cytokine release, inhibiting matrix metalloproteinase activity and/or inhibiting melanin production. Lowering cytokine release targets inflammation, redness, pain and itch; blocking matrix-degrading enzymes is aimed at preserving firmness and limiting wrinkles and abnormal vessel growth; and reducing melanogenesis is aimed at evening skin tone.",
+    "results_or_examples": "We propose using these compounds to treat or prevent pain, inflammation, itching, pigmentation disorders and skin disorders involving abnormal blood vessel formation, and in routine skin care. The information available here does not report specific test data, so no measured results are stated.",
+    "what_might_be_new": "A single short synthetic peptide family that may combine anti-inflammatory, anti-matrix-degradation and depigmenting activity for both skin and mucous membranes could be new. Its proposed use against redness-related conditions like rosacea as an alternative to antibiotics may also be distinctive."
+   },
+   "gold": [
+    "US20090280140A1",
+    "US20110086806A1",
+    "US20130330335A1",
+    "US9333152B2",
+    "US20130143757A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 431,
+   "keyword": {
+    "top10": [
+     "US20140120141A1",
+     "US20060074108A1",
+     "US9333152B2",
+     "WO2011125039A2",
+     "JPH08325130A",
+     "US20050214328A1",
+     "KR20090027295A",
+     "WO2013138744A1",
+     "WO2010067327A1",
+     "US20120164087A1"
+    ],
+    "hits": [
+     "US9333152B2"
+    ],
+    "recall": 0.2,
+    "passed": false,
+    "ranks": [
+     3
+    ]
+   }
+  },
+  {
+   "pub": "US9795552B2",
+   "split": "test",
+   "title": "Superabsorbent polymers and silicone elastomer for use in skin care compositions",
+   "priority_date": "2012-03-19",
+   "disclosure": {
+    "title": "Water-based skin care base thickened with a superabsorbent polymer plus a silicone elastomer",
+    "problem": "Skin care products, and especially protective ones like sunscreens, need to look and feel good and stay stable on the shelf, and consumers want longer-lasting formulas. Aqueous products thickened with conventional thickener systems can lose stability over time and can leave a shiny, reflective film on skin. Each time new actives or enhancers appear, formulators must find a new ingredient blend that outperforms existing formulas.",
+    "what_we_made": "We made a thickened water-based skin care composition that pairs a superabsorbent polymer with a silicone elastomer. By weight, it contains roughly 0.01% to 10% superabsorbent polymer, roughly 0.1% to 20% silicone elastomer, and roughly 20% to 98% water. It is intended as a base for skin care products, including sunscreens that carry UV-A and/or UV-B actives.",
+    "how_it_works": "The superabsorbent polymer takes up and holds water to build body in the aqueous phase, and the silicone elastomer is dispersed alongside it. We believe the two together give a more stable structure than conventional thickeners, and the elastomer gives a matte, less reflective film once spread on skin. Optional ingredients, such as regulator-approved organic or inorganic sunscreen actives, can be added without changing these basic properties.",
+    "results_or_examples": "We report that these compositions stay stable longer than aqueous systems thickened with conventional thickeners. We also observed that they look less shiny, and when applied to skin they leave a less reflective coating that makes the skin appear smoother. No numerical test data are given here.",
+    "what_might_be_new": "The possibly new part is using a superabsorbent polymer together with a silicone elastomer as the thickening system in a mostly water skin care base, within the stated weight ranges. The claimed benefit is better long-term stability and reduced shine compared with conventionally thickened aqueous products, including sunscreen formats."
+   },
+   "gold": [
+    "US20090035237A1",
+    "US20110034408A1",
+    "US20100322880A1",
+    "US20130224133A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 429,
+   "keyword": {
+    "top10": [
+     "US20050084510A1",
+     "US3755560A",
+     "US20100330018A1",
+     "US4509949A",
+     "US5100660A",
+     "US20110027327A1",
+     "US8039020B2",
+     "EP2382961A2",
+     "US20100203096A1",
+     "WO2013088046A2"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9867774B1",
+   "split": "test",
+   "title": "Body lotion",
+   "priority_date": "2016-08-16",
+   "disclosure": {
+    "title": "Dead Sea salt body lotion with plant oils, botanical extracts and essential oils for dry skin",
+    "problem": "Dry skin causes itching, flaking, redness, cracking and a tight feeling after bathing, and it can be triggered by harsh soaps, weather, hard water, diet, unsuitable moisturizers or certain medications. We wanted a natural lotion that hydrates the skin of the arms, legs, hands and face while keeping it at its normal slightly acidic surface pH.",
+    "what_we_made": "We made a body lotion that combines salt from the Dead Sea with a natural base of organic aloe vera juice, organic coconut oil, shea butter, sunflower oil, olive oil, a vegetable-based emulsifying wax, rose hydrosol and apple cider vinegar. It also contains green tea extract and pure essential oils of geranium, bergamot, sweet orange and patchouli. We preserve it with a plant-based radish root ferment filtrate paired with a phenoxyethanol-based preservative blend used below 1%.",
+    "how_it_works": "The oils and shea butter, held together by the plant-derived emulsifying wax, moisturize, while the aloe vera and rose hydrosol add hydration. The Dead Sea salt supplies minerals rich in magnesium, sodium, potassium, calcium and bromide. Apple cider vinegar helps hold the lotion in the skin's natural acid range of about pH 4.0 to 6.0, and the dual preservative system keeps the product safe without releasing formaldehyde.",
+    "results_or_examples": "We formulated the lotion for external use on the arms, hands, legs and face to hydrate the skin and ease itching, flaking and cracking. We have not recorded test data or measured results for it here.",
+    "what_might_be_new": "Dead Sea salts have been used before in psoriasis treatments, scrubs, creams and bath products, but we have not seen them combined with this particular all-natural base of aloe, coconut, shea, sunflower and olive oils, rose hydrosol, apple cider vinegar, green tea and this blend of essential oils. Using vinegar to keep a mineral-salt lotion at skin pH, together with a plant-ferment and phenoxyethanol preservative pairing, may also be new."
+   },
+   "gold": [
+    "US5741766A",
+    "CN1261532A",
+    "US20120201902A1",
+    "US20130045278A1",
+    "US20150238409A1",
+    "US20150290120A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 481,
+   "keyword": {
+    "top10": [
+     "US20120201902A1",
+     "CN1261532A",
+     "JPS63208508A",
+     "US20080193399A1",
+     "JPS58130337A",
+     "DE102009031273A1",
+     "JPS58121207A",
+     "US5100660A",
+     "US20090117061A1",
+     "US3755560A"
+    ],
+    "hits": [
+     "CN1261532A",
+     "US20120201902A1"
+    ],
+    "recall": 0.3333333333333333,
+    "passed": false,
+    "ranks": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "pub": "US9895300B2",
+   "split": "test",
+   "title": "Mild cosmetic cleaning agent",
+   "priority_date": "2013-12-17",
+   "disclosure": {
+    "title": "Mild, high-foaming cleanser based on a blend of unsubstituted and alkyl-substituted isethionate-type anionic surfactants",
+    "problem": "Common shampoo surfactants such as alkyl ether sulfates foam well but can irritate sensitive skin, facial skin, baby skin and mucous membranes, and can make damaged hair more brittle. Milder cleansers developed so far often give up texture, produce too little or poor-quality foam, and leave hair with insufficient care.",
+    "what_we_made": "We developed a cosmetic cleansing agent, such as a shampoo, whose surfactant system pairs two related anionic surfactants of the same general structure in a suitable carrier, preferably water-based. One surfactant has no alkyl branching on its head-group linker, and the other carries at least one short C1\u2013C4 alkyl group on that linker. The aim is a cleanser that is very mild while still foaming strongly and conditioning.",
+    "how_it_works": "Both surfactants share a general formula with a fatty chain of 6 to 30 carbons, linear or branched, saturated or unsaturated, and are neutralized as ammonium, alkanolammonium or metal salts. In the first surfactant, all four positions R2 to R5 on the linker are hydrogen. In the second, at least one of those positions bears a C1\u2013C4 alkyl group and the rest are hydrogen or C1\u2013C4 alkyl. Combining the plain and the alkyl-substituted versions is meant to deliver mildness, rich foam, good texture and care properties together.",
+    "results_or_examples": "The material we have describes the target properties: being well tolerated by skin and mucous membranes, having a user-friendly texture, producing plenty of foam with water, and giving improved care. It does not report specific test data or numerical results for these properties.",
+    "what_might_be_new": "What may be new is deliberately combining an unsubstituted surfactant with a short-chain alkyl-substituted version of the same anionic surfactant class as the main cleansing system. Earlier mild systems we know of relied on acyl isethionates combined with zwitterionic or amphoteric surfactants or ether sulfates, rather than this pairing of two structural variants."
+   },
+   "gold": [
+    "US20120213725A1",
+    "US20140349902A1",
+    "US20140161754A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 460,
+   "keyword": {
+    "top10": [
+     "WO2011015857A2",
+     "WO1992008440A1",
+     "US6534647B1",
+     "WO2011117650A2",
+     "JPH06157253A",
+     "US20110142895A1",
+     "WO2013093473A1",
+     "US6372717B1",
+     "WO1998007744A1",
+     "US5011681A"
+    ],
+    "hits": [],
+    "recall": 0.0,
+    "passed": false,
+    "ranks": []
+   }
+  },
+  {
+   "pub": "US9913870B2",
+   "split": "test",
+   "title": "Method for stimulating AMP-activated protein kinase",
+   "priority_date": "2012-01-13",
+   "disclosure": {
+    "title": "Supercritical CO2 guggul resin extract, optionally ethanol-modified and formulated in triheptanoin, for activating AMPK and supporting lipid and glucose metabolism",
+    "problem": "Guggul resin from Commiphora mukul has a long traditional record for lowering lipids and cholesterol and for anti-diabetic and anti-inflammatory benefits, but the crude resin is gummy, chemically complex and hard to standardize. We wanted an easy-to-use, well-defined guggul preparation that can support energy and glucose metabolism, cholesterol balance and fat storage control, and that also suits topical and supplement products.",
+    "what_we_made": "We made a guggul extract using supercritical carbon dioxide, either alone or with a small amount of ethanol as a co-solvent, and blended it with triheptanoin to give a clear, light brownish oil. In a preferred form, the blend is standardized to about 2% guggulsterones. We also propose using it to stimulate AMPK, to inhibit HMG-CoA reductase, to limit conversion of pre-adipocytes into fat cells and triglyceride storage, to improve insulin sensitivity, and to help with appetite, metabolic, inflammatory and skin conditions.",
+    "how_it_works": "Supercritical CO2 leaves behind the gum and carbohydrates and pulls out only part of the resin, about 15-20% of the starting material. The extract contains volatile terpenes, cembrene-type diterpenes such as mukulol, polypodane triterpenes, guggulsterones, guggulsterols and guggullignans. We believe these act on AMPK, the cell's energy sensor, and on cholesterol synthesis and fat-cell development. Triheptanoin is an odd-chain triglyceride from castor oil that spreads well on skin and can feed energy metabolism, and we expect it to improve the efficacy and bioavailability of the extract.",
+    "results_or_examples": "We tested the extracts in in vitro assays covering AMPK stimulation, HMG-CoA reductase inhibition, pre-adipocyte differentiation, triglyceride storage and insulin sensitivity in fat cells. The available material does not give specific numerical results. The finished formulation was a clear, easily handled oily liquid, standardized for guggulsterones by HPLC.",
+    "what_might_be_new": "What may be new is pairing a supercritical CO2 guggul extract, optionally modified with ethanol, with triheptanoin as both the carrier and the standardizing agent. A second possibly new aspect is using this extract specifically to stimulate AMPK and to act on adipocyte differentiation and triglyceride storage, beyond the known cholesterol-lowering uses of guggul."
+   },
+   "gold": [
+    "US6630177B1",
+    "US5972341A",
+    "US20020001599A1",
+    "US20020061929A1",
+    "US7361370B2",
+    "US20060051435A1",
+    "US20080015336A1",
+    "US20060193928A1",
+    "US20080317795A1",
+    "US20120213874A1",
+    "US20120237621A1",
+    "US20130059768A1"
+   ],
+   "gold_excluded": [],
+   "eligible_pool": 426,
+   "keyword": {
+    "top10": [
+     "WO2011076518A1",
+     "US20090263516A1",
+     "DE102004039631A1",
+     "US20090047225A1",
+     "US20060228426A1",
+     "JP2006213636A",
+     "KR20030071893A",
+     "US20080015336A1",
+     "US20040109905A1",
+     "US6630177B1"
+    ],
+    "hits": [
+     "US6630177B1",
+     "US20080015336A1"
+    ],
+    "recall": 0.16666666666666666,
+    "passed": false,
+    "ranks": [
+     10,
+     8
+    ]
+   }
+  }
+ ]
+}

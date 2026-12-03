@@ -17,13 +17,15 @@
    "A61K8"
   ],
   "priority_range": [
-   "2014-01-01",
-   "2021-12-31"
+   "2012-01-01",
+   "2022-12-31"
   ],
-  "min_examiner_refs": 3
+  "min_earlier_examiner_refs": 3,
+  "max_citations": 80,
+  "one_per_family": true
  },
- "targets": 9,
- "pages_fetched_for_targets": 150,
- "pool": 416,
+ "targets": 24,
+ "pages_fetched_for_targets": 271,
+ "pool": 491,
  "pool_fetch_failed": []
 }
