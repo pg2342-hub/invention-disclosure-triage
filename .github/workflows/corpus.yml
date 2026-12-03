@@ -1,18 +1,21 @@
-name: probe
+name: corpus
 on: workflow_dispatch
 permissions:
   contents: write
 jobs:
-  probe:
+  corpus:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install requests
-      - run: python scripts/diag.py
+      - run: pip install -r requirements.txt
+      - run: python scripts/build_corpus.py
+      - run: python scripts/make_disclosures.py
+        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
       - run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
           git add data/
-          git commit -m "Add data source check" && git push || echo "nothing to commit"
+          git commit -m "Build corpus and disclosures" && git push || echo "nothing to commit"

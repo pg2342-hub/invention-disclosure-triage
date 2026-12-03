@@ -1,9 +1,10 @@
 """Build the closed test corpus from public Google Patents pages.
 
-Targets: granted US patents in one skin care CPC group with at least three
-examiner-cited references. Pool: every reference cited on any target
-(examiner and applicant), so each target's references sit among the others'
-references from the same technical field.
+Targets are found by walking citation links outward from a few seed patents
+(US skin care patents found by a web search), keeping granted US patents in
+skin care CPC groups with at least three examiner-cited references. The pool
+is every reference cited on any target (examiner and applicant), so each
+target's references sit among the other targets' references from the same field.
 """
 from __future__ import annotations
 
@@ -11,53 +12,56 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
+from collections import deque
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from triage import gpatents  # noqa: E402
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
+SEEDS = ["US11083683B2", "US11497697B2", "US11001607B2", "US11103443B2",
+         "US11571378B2", "US11110049B2", "US11052032B2"]
+GRANTED_US = re.compile(r"^US\d{7,8}B[12]$")
+CPC_OK = ("A61Q19", "A61K8")
+PRIORITY_RANGE = ("2014-01-01", "2021-12-31")
 
-QUERY = {
-    "cpc": "A61Q19/08",
-    "country": "US",
-    "status": "GRANT",
-    "type": "PATENT",
-    "language": "ENGLISH",
-    "after": "priority:20170101",
-    "before": "priority:20201231",
-    "num": "100",
-}
+
+def is_target(p: dict) -> bool:
+    ex = [c for c in p["citations"] if c["examiner"]]
+    return (
+        bool(GRANTED_US.match(p["pub"]))
+        and any(c.startswith(CPC_OK) for c in p["cpcs"])
+        and PRIORITY_RANGE[0] <= p["priority_date"] <= PRIORITY_RANGE[1]
+        and len(ex) >= 3
+        and bool(p["abstract"])
+    )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--targets", type=int, default=24)
-    ap.add_argument("--max-candidates", type=int, default=80)
-    ap.add_argument("--probe", action="store_true", help="fetch a few pages and print the parse")
+    ap.add_argument("--max-fetch", type=int, default=150)
     args = ap.parse_args()
 
-    cands = gpatents.search(QUERY, pages=1)
-    print(f"search returned {len(cands)} candidates", flush=True)
-    if args.probe:
-        DATA.mkdir(exist_ok=True)
-        sample = [gpatents.get_patent(p) for p in cands[:2]]
-        (DATA / "probe.json").write_text(json.dumps({"candidates": cands[:20], "sample": sample}, indent=2))
-        return
-
-    targets = []
-    for pub in cands[: args.max_candidates]:
+    queue, seen, targets, fetched = deque(SEEDS), set(SEEDS), [], 0
+    while queue and len(targets) < args.targets and fetched < args.max_fetch:
+        pub = queue.popleft()
         try:
             p = gpatents.get_patent(pub)
+            fetched += 1
         except Exception as e:  # noqa: BLE001
             print("skip", pub, e, flush=True)
             continue
-        ex = [c for c in p["citations"] if c["examiner"]]
-        if len(ex) >= 3 and p["abstract"] and p["priority_date"]:
+        if is_target(p):
             targets.append(p)
-            print(f"target {pub}: {len(ex)} examiner refs, {len(p['citations'])} total", flush=True)
-        if len(targets) >= args.targets:
-            break
+            print(f"target {pub} ({p['priority_date']}): {sum(c['examiner'] for c in p['citations'])} examiner refs", flush=True)
+        for c in p["cited_by"] + p["citations"]:
+            n = c["pub"]
+            if GRANTED_US.match(n) and n not in seen:
+                seen.add(n)
+                queue.append(n)
+    print(f"{len(targets)} targets after {fetched} fetches", flush=True)
 
     target_ids = {t["pub"] for t in targets}
     ref_ids: list[str] = []
@@ -65,7 +69,7 @@ def main() -> None:
         for c in t["citations"]:
             if c["pub"] not in target_ids and c["pub"] not in ref_ids:
                 ref_ids.append(c["pub"])
-    print(f"{len(targets)} targets, {len(ref_ids)} unique cited references", flush=True)
+    print(f"{len(ref_ids)} unique cited references", flush=True)
 
     pool, failed = {}, []
     for i, pub in enumerate(ref_ids):
@@ -79,16 +83,15 @@ def main() -> None:
             print(f"refs {i}/{len(ref_ids)}", flush=True)
 
     DATA.mkdir(exist_ok=True)
-    slim_targets = [{k: t[k] for k in ("pub", "title", "abstract", "priority_date", "publication_date", "assignee", "cpcs", "first_claim", "description_excerpt", "citations")} for t in targets]
-    (DATA / "targets.json").write_text(json.dumps(slim_targets, indent=1))
+    keep = ("pub", "title", "abstract", "priority_date", "publication_date", "assignee", "cpcs", "first_claim", "description_excerpt", "citations")
+    (DATA / "targets.json").write_text(json.dumps([{k: t[k] for k in keep} for t in targets], indent=1))
     (DATA / "pool.json").write_text(json.dumps(pool, indent=1))
     (DATA / "corpus_meta.json").write_text(json.dumps({
         "built": dt.date.today().isoformat(),
-        "source": "Google Patents public pages (patents.google.com)",
-        "query": QUERY,
-        "targets": len(slim_targets),
-        "pool": len(pool),
-        "pool_fetch_failed": failed,
+        "source": "Google Patents public /patent/ pages",
+        "seeds": SEEDS, "target_rule": {"granted_us": True, "cpc_prefix": CPC_OK, "priority_range": PRIORITY_RANGE, "min_examiner_refs": 3},
+        "targets": len(targets), "pages_fetched_for_targets": fetched,
+        "pool": len(pool), "pool_fetch_failed": failed,
     }, indent=1))
 
 

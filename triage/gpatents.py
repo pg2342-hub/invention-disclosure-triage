@@ -1,5 +1,7 @@
 """Fetch and parse public patent pages from Google Patents.
 
+Only /patent/ pages are fetched (robots.txt allows /patent/ and disallows
+/xhr/), with a plain client that names itself, one request per second.
 Only public bibliographic data is read: title, abstract, dates, CPC codes,
 description excerpt, and the backward citation table (with the examiner flag).
 """
@@ -8,7 +10,6 @@ from __future__ import annotations
 import json
 import re
 import time
-import urllib.parse
 
 import requests
 from bs4 import BeautifulSoup
@@ -29,23 +30,6 @@ def _get(url: str, tries: int = 4, pause: float = 1.0) -> requests.Response:
         last = r
         time.sleep(pause * (2 ** (i + 1)))
     raise RuntimeError(f"GET {url} -> {last.status_code if last else 'n/a'}")
-
-
-def search(params: dict, pages: int = 1) -> list[str]:
-    """Return publication numbers from the Google Patents search endpoint."""
-    out: list[str] = []
-    for page in range(pages):
-        q = dict(params)
-        q["page"] = str(page)
-        inner = urllib.parse.urlencode(q)
-        url = f"{BASE}/xhr/query?url={urllib.parse.quote(inner)}&exp="
-        data = _get(url).json()
-        for cluster in data.get("results", {}).get("cluster", []):
-            for res in cluster.get("result", []):
-                pn = res.get("patent", {}).get("publication_number")
-                if pn:
-                    out.append(pn)
-    return out
 
 
 def _text(node) -> str:
@@ -97,6 +81,7 @@ def parse_patent(html: str, pub: str) -> dict:
         "description_excerpt": desc[:6000],
         "citations": refs("backwardReferences"),
         "family_citations": refs("backwardReferencesFamily"),
+        "cited_by": refs("forwardReferencesOrig") + refs("forwardReferences"),
     }
 
 
